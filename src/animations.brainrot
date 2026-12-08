@@ -1,0 +1,272 @@
+gang BattleFx {
+    rizz frame;
+    rizz clock;
+    rizz dealt;
+    rizz received;
+    rizz gain;
+    rizz reply;
+    rizz oldPlayerHp;
+    rizz oldPlayerAura;
+    rizz oldEnemyHp;
+    rizz oldEnemyAura;
+};
+
+rizz fxWave(rizz phase, rizz half) {
+    rizz value = phase % (half * 2);
+
+    edgy (value > half) {
+        value = half * 2 - value;
+    }
+
+    bussin value;
+}
+
+skibidi drawFxParticles(rizz x, rizz y,
+                         rizz aura, rizz maximum,
+                         rizz classId, rizz clock,
+                         rizz opacity) {
+
+    rizz red = 172;
+    rizz green = 131;
+    rizz blue = 233;
+
+    rizz count = 0;
+    rizz i = 0;
+    rizz phase = 0;
+    rizz px = 0;
+    rizz py = 0;
+    rizz alpha = 0;
+
+    edgy (classId == 1) {
+        red = 255;
+        green = 80;
+        blue = 140;
+    }
+
+    edgy (classId == 2) {
+        red = 80;
+        green = 160;
+        blue = 255;
+    }
+
+    edgy (classId == 3) {
+        red = 190;
+        green = 60;
+        blue = 255;
+    }
+
+    edgy (classId == 4 || classId == 5) {
+        red = 100;
+        green = 230;
+        blue = 120;
+    }
+
+    edgy (maximum > 0) {
+        count = 16 * aura / maximum;
+    }
+
+    edgy (count > 16) {
+        count = 16;
+    }
+
+    goon (i < count) {
+
+        phase = (clock + i * 13) % 80;
+
+        px = x + ((i * 37 + clock / 3) % 120) - 60;
+
+        py = y + 50 - phase;
+
+        alpha = (80 - phase) * 2;
+        alpha = alpha * opacity / 255;
+
+        rl_draw_circle(px, py,
+            2.0 + (i % 3) * 1.0,
+            red, green, blue, alpha);
+
+        i = i + 1;
+    }
+}
+
+skibidi drawFxFighter(rizz atlas, rizz classId,
+                      rizz x, rizz y,
+                      rizz aura, rizz maximum,
+                      rizz opacity, rizz flash,
+                      rizz clock) {
+
+    rizz visibleAura = 0;
+
+    edgy (opacity > 0) {
+
+        visibleAura = aura * opacity / 255;
+
+        edgy (classId == 5) {
+            drawAura(x, y, visibleAura, maximum,
+                110, 220, 80);
+        } amogus {
+            drawClassAura(classId, x, y,
+                visibleAura, maximum);
+        }
+
+        drawFxParticles(x, y, aura, maximum,
+            classId, clock, opacity);
+
+        edgy (atlas >= 0) {
+
+            edgy (flash == 1) {
+
+                rl_draw_texture_rec(atlas,
+                    classId * 144.0, 0.0, 144.0, 144.0,
+                    (x - 72) * 1.0, (y - 72) * 1.0,
+                    255, 75, 75, opacity);
+
+            } amogus {
+
+                rl_draw_texture_rec(atlas,
+                    classId * 144.0, 0.0, 144.0, 144.0,
+                    (x - 72) * 1.0, (y - 72) * 1.0,
+                    255, 255, 255, opacity);
+            }
+        }
+    }
+}
+
+skibidi drawAttackFx(rizz action, rizz frame,
+                     rizz reply) {
+
+    rizz projectileX = 0;
+
+    edgy (frame >= 1 && frame <= 20) {
+
+        edgy (action == 0 && frame >= 9 && frame <= 16) {
+
+            rl_draw_line(910, 320, 990, 395,
+                255, 220, 160, 255);
+
+            rl_draw_line(914, 320, 994, 395,
+                255, 120, 80, 200);
+
+            rl_draw_circle(952, 365,
+                28.0 + frame * 1.0,
+                255, 180, 90, 45);
+        }
+
+        edgy (action == 1) {
+
+            projectileX = 322 + frame * 32;
+
+            edgy (projectileX > 952) {
+                projectileX = 952;
+            }
+
+            rl_draw_circle(projectileX, 365, 25.0,
+                172, 80, 255, 55);
+
+            rl_draw_circle(projectileX, 365, 12.0,
+                200, 150, 255, 180);
+
+            rl_draw_circle(projectileX, 365, 5.0,
+                240, 220, 255, 255);
+        }
+
+        edgy (action == 2) {
+
+            rl_draw_circle(322, 365, 72.0,
+                90, 170, 255, 55);
+        }
+
+        edgy (action == 3) {
+
+            rl_draw_circle(322, 365,
+                35.0 + frame * 2.0,
+                80, 255, 140, 50);
+        }
+    }
+
+    edgy (frame >= 22 && frame <= 38) {
+
+        edgy (reply == 1 && frame >= 28) {
+
+            rl_draw_line(285, 320, 360, 395,
+                255, 90, 90, 255);
+
+            rl_draw_circle(322, 365, 45.0,
+                255, 80, 80, 60);
+        }
+
+        edgy (reply == 2) {
+
+            projectileX = 952 - (frame - 22) * 79;
+
+            edgy (projectileX < 322) {
+                projectileX = 322;
+            }
+
+            rl_draw_circle(projectileX, 365, 24.0,
+                100, 220, 70, 60);
+
+            rl_draw_circle(projectileX, 365, 10.0,
+                130, 255, 100, 200);
+        }
+    }
+}
+
+skibidi drawFloatingDamage(gang BattleFx fx,
+                           rizz action) {
+
+    rizz rise = 0;
+    rizz alpha = 255;
+
+    edgy (fx.frame >= 12 && fx.frame <= 32) {
+
+        rise = (fx.frame - 12) * 2;
+        alpha = 255 - (fx.frame - 12) * 10;
+
+        edgy (fx.dealt > 0) {
+
+            edgy (action == 0) {
+
+                rl_draw_text_int("-", fx.dealt, 0,
+                    925, 310 - rise, 30,
+                    255, 95, 95, alpha);
+            }
+
+            edgy (action == 1) {
+
+                rl_draw_text_int("-", fx.dealt, 0,
+                    925, 310 - rise, 30,
+                    210, 150, 255, alpha);
+            }
+        }
+
+        edgy (fx.gain > 0) {
+
+            rl_draw_text_int("+", fx.gain, 0,
+                285, 310 - rise, 28,
+                100, 255, 150, alpha);
+        }
+    }
+
+    edgy (fx.frame >= 30 && fx.frame <= 48) {
+
+        rise = (fx.frame - 30) * 3;
+        alpha = 255 - (fx.frame - 30) * 12;
+
+        edgy (fx.received > 0) {
+
+            edgy (fx.reply == 1) {
+
+                rl_draw_text_int("-", fx.received, 0,
+                    295, 310 - rise, 30,
+                    255, 95, 95, alpha);
+            }
+
+            edgy (fx.reply == 2) {
+
+                rl_draw_text_int("-", fx.received, 0,
+                    295, 310 - rise, 30,
+                    210, 150, 255, alpha);
+            }
+        }
+    }
+}

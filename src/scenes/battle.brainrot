@@ -1,0 +1,400 @@
+skibidi drawGauge(rizz x, rizz y, rizz width,
+                  rizz value, rizz maximum,
+                  rizz red, rizz green, rizz blue) {
+
+    rl_draw_rectangle(x, y, width, 16,
+        48, 39, 55, 255);
+
+    rizz fill = 0;
+
+    edgy (maximum > 0) {
+        fill = width * value / maximum;
+    }
+
+    edgy (fill > width) {
+        fill = width;
+    }
+
+    edgy (fill > 0) {
+        rl_draw_rectangle(x, y, fill, 16,
+            red, green, blue, 255);
+    }
+}
+
+skibidi drawArena() {
+
+    rl_draw_rectangle(80, 280, 1120, 170,
+        23, 20, 31, 255);
+
+    rizz i = 0;
+
+    goon (i < 7) {
+        rizz x = 90 + i * 160;
+
+        rl_draw_rectangle(x, 290, 24, 120,
+            39, 34, 48, 255);
+
+        rl_draw_rectangle(x - 5, 285, 34, 8,
+            55, 46, 64, 255);
+
+        i = i + 1;
+    }
+
+    rl_draw_rectangle(80, 412, 1120, 38,
+        40, 34, 48, 255);
+
+    rl_draw_line(80, 412, 1200, 412,
+        85, 63, 83, 255);
+
+    rizz j = 0;
+
+    goon (j < 15) {
+
+        rizz floorX = 80 + j * 80;
+
+        rl_draw_line(floorX, 413, floorX, 450,
+            55, 46, 64, 255);
+
+        j = j + 1;
+    }
+
+    rl_draw_line(80, 432, 1200, 432,
+        55, 46, 64, 255);
+}
+
+skibidi drawBattleAction(rizz id, rizz x,
+                         rizz selected) {
+
+    edgy (id == selected) {
+
+        rl_draw_rectangle(x - 2, 568, 264, 54,
+            234, 199, 122, 255);
+
+        rl_draw_rectangle(x, 570, 260, 50,
+            84, 33, 43, 255);
+
+    } amogus {
+
+        rl_draw_rectangle(x, 570, 260, 50,
+            33, 27, 37, 255);
+    }
+
+    edgy (id == 0) {
+        rl_draw_text("RIZZ ATTACK", x + 40, 585, 22,
+            234, 199, 122, 255);
+    }
+
+    edgy (id == 1) {
+        rl_draw_text("MOGGING", x + 65, 585, 22,
+            172, 131, 233, 255);
+    }
+
+    edgy (id == 2) {
+        rl_draw_text("MEWING", x + 75, 585, 22,
+            112, 165, 217, 255);
+    }
+
+    edgy (id == 3) {
+        rl_draw_text("AURA FARMING", x + 35, 585, 22,
+            126, 208, 164, 255);
+    }
+}
+
+skibidi drawBattle(gang Player player,
+                   gang Enemy enemy,
+                   rizz classId,
+                   rizz action,
+                   rizz turn,
+                   rizz result,
+                   rizz lastAction,
+                   rizz atlas,
+                   gang BattleFx fx) {
+
+    rizz playerHp = player.hp;
+    rizz playerAura = player.aura;
+
+    rizz enemyHp = enemy.hp;
+    rizz enemyAura = enemy.aura;
+
+    rizz displayResult = result;
+
+    edgy (fx.frame > 0) {
+
+        displayResult = 0;
+
+        edgy (fx.frame < 12) {
+            enemyHp = fx.oldEnemyHp;
+            enemyAura = fx.oldEnemyAura;
+        }
+
+        edgy (fx.frame < 30) {
+
+            playerHp = fx.oldPlayerHp;
+            playerAura = fx.oldPlayerAura;
+
+            edgy (fx.frame >= 12) {
+                playerAura = playerAura + fx.gain;
+            }
+        }
+    }
+
+    rl_draw_text("AURA BATTLE", 410, 25, 56,
+        234, 199, 122, 255);
+
+    rl_draw_text_int("TURN: ", turn, 0,
+        1100, 40, 22, 200, 190, 210, 255);
+
+    drawClassName(classId, 80, 110, 30);
+
+    rl_draw_text("OHIO GOBLIN", 750, 110, 30,
+        126, 208, 164, 255);
+
+    rl_draw_text_int("HP: ", playerHp, 0,
+        80, 155, 22, 220, 100, 100, 255);
+
+    drawGauge(80, 185, 450,
+        playerHp, player.maxHp,
+        220, 80, 90);
+
+    rl_draw_text_int("Aura: ", playerAura, 0,
+        80, 215, 22, 172, 131, 233, 255);
+
+    drawGauge(80, 245, 450,
+        playerAura, player.maxAura,
+        172, 100, 233);
+
+    rl_draw_text_int("HP: ", enemyHp, 0,
+        750, 155, 22, 220, 100, 100, 255);
+
+    drawGauge(750, 185, 450,
+        enemyHp, enemy.maxHp,
+        220, 80, 90);
+
+    rl_draw_text_int("Aura: ", enemyAura, 0,
+        750, 215, 22, 172, 131, 233, 255);
+
+    drawGauge(750, 245, 450,
+        enemyAura, enemy.maxAura,
+        172, 100, 233);
+
+    drawArena();
+
+    rizz playerX = 322;
+    rizz enemyX = 952;
+
+    rizz playerY = 365 - fxWave(fx.clock, 30) / 5;
+    rizz enemyY = 365 - fxWave(fx.clock + 15, 30) / 5;
+
+    rizz playerFlash = 0;
+    rizz enemyFlash = 0;
+
+    rizz playerOpacity = 255;
+    rizz enemyOpacity = 255;
+
+    edgy (fx.frame > 0) {
+
+        edgy (lastAction == 0 && fx.frame <= 20) {
+            playerX = playerX + fxWave(fx.frame, 10) * 15;
+        }
+
+        edgy (fx.reply == 1 &&
+              fx.frame >= 22 && fx.frame <= 42) {
+
+            enemyX = enemyX
+                - fxWave(fx.frame - 22, 10) * 12;
+        }
+
+        edgy (fx.dealt > 0 &&
+              fx.frame >= 12 && fx.frame <= 19) {
+
+            enemyFlash = 1;
+            enemyX = enemyX + (fx.frame % 2) * 12 - 6;
+        }
+
+        edgy (fx.received > 0 &&
+              fx.frame >= 30 && fx.frame <= 37) {
+
+            playerFlash = 1;
+            playerX = playerX + (fx.frame % 2) * 12 - 6;
+        }
+    }
+
+    edgy (enemyHp == 0 || enemyAura == 0) {
+
+        enemyOpacity = 0;
+
+        edgy (fx.frame >= 12) {
+
+            enemyOpacity = 255 - (fx.frame - 12) * 10;
+
+            edgy (enemyOpacity < 0) {
+                enemyOpacity = 0;
+            }
+        }
+    }
+
+    edgy (playerHp == 0 || playerAura == 0) {
+
+        playerOpacity = 0;
+
+        edgy (fx.frame >= 30) {
+
+            playerOpacity = 255 - (fx.frame - 30) * 15;
+
+            edgy (playerOpacity < 0) {
+                playerOpacity = 0;
+            }
+        }
+    }
+
+    drawFxFighter(atlas, classId,
+        playerX, playerY,
+        playerAura, player.maxAura,
+        playerOpacity, playerFlash, fx.clock);
+
+    drawFxFighter(atlas, 5,
+        enemyX, enemyY,
+        enemyAura, enemy.maxAura,
+        enemyOpacity, enemyFlash, fx.clock);
+
+    rl_draw_text("VS", 610, 340, 48,
+        216, 106, 118, 255);
+
+    drawAttackFx(lastAction, fx.frame, fx.reply);
+
+    drawFloatingDamage(fx, lastAction);
+
+    rl_draw_rectangle(80, 460, 1120, 90,
+        33, 27, 37, 255);
+
+    edgy (displayResult == 0) {
+
+        edgy (lastAction == 0) {
+            rl_draw_text("You used Rizz Attack!",
+                100, 470, 22, 234, 199, 122, 255);
+        }
+
+        edgy (lastAction == 1) {
+            rl_draw_text("You used Mogging!",
+                100, 470, 22, 172, 131, 233, 255);
+        }
+
+        edgy (lastAction == 2) {
+            rl_draw_text("Mewing activated!",
+                100, 470, 22, 112, 165, 217, 255);
+        }
+
+        edgy (lastAction == 3) {
+            rl_draw_text("You farmed Aura!",
+                100, 470, 22, 126, 208, 164, 255);
+        }
+
+        edgy (lastAction < 0) {
+            rl_draw_text("The Ohio Goblin challenges your aura!",
+                100, 470, 22, 234, 199, 122, 255);
+        }
+
+        edgy (fx.frame > 0) {
+
+            rl_draw_text("Resolving turn...",
+                100, 510, 20,
+                234, 199, 122, 255);
+
+            edgy (fx.frame >= 30 && fx.reply > 0) {
+
+                rl_draw_text_int("Enemy damage: ",
+                    fx.received, 0,
+                    850, 470, 22,
+                    220, 100, 100, 255);
+            }
+
+            drawBattleAction(0, 80, -1);
+            drawBattleAction(1, 360, -1);
+            drawBattleAction(2, 640, -1);
+            drawBattleAction(3, 920, -1);
+
+        } amogus {
+
+            edgy (turn % 2 == 1) {
+                rl_draw_text("Next enemy attack: PHYSICAL",
+                    100, 510, 20,
+                    180, 170, 190, 255);
+
+            } amogus {
+                rl_draw_text("Next enemy attack: AURA",
+                    100, 510, 20,
+                    180, 170, 190, 255);
+            }
+
+            edgy (lastAction >= 0) {
+                rl_draw_text_int("Enemy damage: ",
+                    fx.received, 0,
+                    850, 470, 22,
+                    220, 100, 100, 255);
+            }
+
+            drawBattleAction(0, 80, action);
+            drawBattleAction(1, 360, action);
+            drawBattleAction(2, 640, action);
+            drawBattleAction(3, 920, action);
+        }
+    }
+
+    edgy (displayResult == 1) {
+
+        rl_draw_text("VICTORY - +50 XP",
+            420, 480, 36,
+            126, 208, 164, 255);
+
+        rl_draw_text("ENTER : Return to menu",
+            450, 585, 24,
+            200, 190, 210, 255);
+    }
+
+    edgy (displayResult == 2) {
+
+        rl_draw_text("DEFEAT - NEGATIVE AURA",
+            340, 480, 36,
+            220, 80, 90, 255);
+
+        rl_draw_text("ENTER : Return to menu",
+            450, 585, 24,
+            200, 190, 210, 255);
+    }
+}
+skibidi drawAbilityDescription(rizz action, gang Player player) {
+
+    edgy (action == 0) {
+
+        rl_draw_text_int(
+            "Physical attack - HP damage: ",
+            player.charisma * 2, 0,
+            80, 630, 18,
+            234, 199, 122, 255);
+    }
+
+    edgy (action == 1) {
+
+        rl_draw_text_int(
+            "Aura attack - Aura damage: ",
+            70 + player.brainrot * 3, 0,
+            80, 630, 18,
+            172, 131, 233, 255);
+    }
+
+    edgy (action == 2) {
+
+        rl_draw_text(
+            "Halves incoming damage this turn and restores up to 40 Aura.",
+            80, 630, 18,
+            112, 165, 217, 255);
+    }
+
+    edgy (action == 3) {
+
+        rl_draw_text(
+            "Restores up to 150 Aura before the enemy attacks.",
+            80, 630, 18,
+            126, 208, 164, 255);
+    }
+}

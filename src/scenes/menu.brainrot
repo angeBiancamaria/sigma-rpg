@@ -1,0 +1,53 @@
+skibidi drawMenu(rizz selected) {
+    rizz titleWidth = rl_measure_text("SIGMA RPG", 84);
+    rizz subtitleWidth = rl_measure_text("THE BATTLE OF AURA", 28);
+
+    rl_draw_rectangle(0, 0, 1280, 6, 160, 35, 55, 255);
+
+    rl_draw_text("SIGMA RPG",
+        640 - titleWidth / 2, 100, 84,
+        234, 199, 122, 255);
+
+    rl_draw_text("THE BATTLE OF AURA",
+        640 - subtitleWidth / 2, 195, 28,
+        216, 106, 118, 255);
+
+    rl_draw_line(340, 250, 940, 250, 128, 82, 60, 255);
+
+    rizz i = 0;
+
+    goon (i < 4) {
+        rizz y = 290 + i * 70;
+
+        edgy (selected == i) {
+            rl_draw_rectangle(438, y - 2, 404, 58,
+                234, 199, 122, 255);
+
+            rl_draw_rectangle(440, y, 400, 54,
+                84, 33, 43, 255);
+        } amogus {
+            rl_draw_rectangle(440, y, 400, 54,
+                33, 27, 37, 255);
+        }
+
+        i = i + 1;
+    }
+
+    rl_draw_text("NEW JOURNEY", 550, 306, 24,
+        234, 199, 122, 255);
+
+    rl_draw_text("CONTINUE", 575, 376, 24,
+        195, 185, 201, 255);
+
+    rl_draw_text("SETTINGS", 575, 446, 24,
+        195, 185, 201, 255);
+
+    rl_draw_text("EXIT", 610, 516, 24,
+        195, 185, 201, 255);
+
+    rl_draw_text("v0.1.0 - First Rizz", 1010, 25, 20,
+        130, 120, 140, 255);
+
+    rl_draw_text("UP / DOWN : Navigate   ENTER : Select",
+        430, 600, 20, 150, 140, 160, 255);
+}

@@ -1,0 +1,263 @@
+skibidi drawEnemyMoveName(rizz move,
+                          rizz x, rizz y,
+                          rizz size) {
+
+    edgy (move == 0) {
+
+        rl_draw_text(
+            "GOBLIN PUNCH", x, y, size,
+            216, 106, 118, 255
+        );
+    }
+
+    edgy (move == 1) {
+
+        rl_draw_text(
+            "OHIO ENERGY", x, y, size,
+            172, 131, 233, 255
+        );
+    }
+
+    edgy (move == 2) {
+
+        rl_draw_text(
+            "OHIO CRUNCH", x, y, size,
+            220, 150, 100, 255
+        );
+    }
+
+    edgy (move == 3) {
+
+        rl_draw_text(
+            "OHIO EXPANSION", x, y, size,
+            150, 240, 100, 255
+        );
+    }
+}
+
+skibidi drawEnemyMeter(gang DomainState power) {
+
+    rl_draw_text(
+        "ENEMY ULTIMATE",
+        950, 25, 18,
+        150, 220, 110, 255
+    );
+
+    rl_draw_rectangle(
+        950, 50, 250, 12,
+        48, 39, 55, 255
+    );
+
+    rl_draw_rectangle(
+        950, 50,
+        250 * power.enemyCharge / 100, 12,
+        110, 200, 80, 255
+    );
+
+    rl_draw_text_int(
+        "Charge: ", power.enemyCharge, 0,
+        950, 70, 18,
+        150, 220, 110, 255
+    );
+
+    edgy (power.enemyCharge == 100) {
+
+        rl_draw_text(
+            "READY!",
+            1100, 70, 18,
+            255, 215, 100, 255
+        );
+    }
+}
+
+skibidi drawEnemyIntent(gang DomainState power,
+                        gang BattleFx fx,
+                        rizz result) {
+
+    edgy (fx.frame == 0 && result == 0) {
+
+        rl_draw_rectangle(
+            890, 500, 306, 45,
+            33, 27, 37, 255
+        );
+
+        rl_draw_text(
+            "NEXT:",
+            900, 512, 16,
+            180, 170, 190, 255
+        );
+
+        drawEnemyMoveName(
+            power.enemyMove,
+            960, 510, 18
+        );
+
+        edgy (power.enemyMove == 3) {
+
+            edgy (power.charge == 100) {
+
+                rl_draw_text(
+                    "DOMAIN CLASH AVAILABLE!",
+                    475, 512, 20,
+                    255, 215, 100, 255
+                );
+
+            } amogus {
+
+                rl_draw_text(
+                    "WARNING: ENEMY ULTIMATE!",
+                    475, 512, 20,
+                    255, 95, 95, 255
+                );
+            }
+        }
+    }
+
+    edgy (fx.frame > 0 &&
+          power.enemyLastMove >= 0) {
+
+        edgy ((power.clash == 0 &&
+               fx.frame >= 22) ||
+              (power.clash > 0 &&
+               fx.frame >= 57)) {
+
+            rl_draw_rectangle(
+                890, 500, 306, 45,
+                33, 27, 37, 255
+            );
+
+            drawEnemyMoveName(
+                power.enemyLastMove,
+                900, 510, 20
+            );
+        }
+    }
+}
+
+skibidi drawEnemyAttackFx(gang DomainState power,
+                          gang BattleFx fx) {
+
+    rizz pulse = 0;
+    rizz radius = 0;
+
+    edgy (power.clash == 0 &&
+          power.enemyLastMove == 3 &&
+          fx.frame >= 22 &&
+          fx.frame <= 44) {
+
+        pulse = fxWave(fx.clock, 8);
+
+        rl_draw_rectangle(
+            430, 280, 420, 40,
+            22, 42, 22, 255
+        );
+
+        rl_draw_text(
+            "OHIO EXPANSION!",
+            490, 288, 30,
+            160, 255, 110, 255
+        );
+
+        edgy (fx.frame <= 29) {
+
+            radius = 45 + pulse * 4;
+
+            rl_draw_circle(
+                952, 365, radius * 1.0,
+                100, 255, 80, 70
+            );
+
+            rl_draw_circle(
+                952, 365, radius * 0.6,
+                180, 255, 130, 180
+            );
+        }
+
+        edgy (fx.frame >= 30 &&
+              fx.frame <= 40) {
+
+            radius = 45
+                + (fx.frame - 30) * 5;
+
+            rl_draw_circle(
+                322, 365, radius * 1.0,
+                130, 255, 100, 55
+            );
+
+            rl_draw_circle(
+                322, 365, radius * 0.45,
+                200, 255, 150, 110
+            );
+        }
+    }
+
+    edgy (power.enemyCritical == 1) {
+
+        edgy ((power.clash == 0 &&
+               fx.frame >= 30 &&
+               fx.frame <= 48) ||
+              (power.clash > 0 &&
+               fx.frame >= 57)) {
+
+            rl_draw_text(
+                "ENEMY CRITICAL!",
+                920, 470, 20,
+                255, 100, 100, 255
+            );
+        }
+    }
+}
+
+skibidi drawClashPowerValues(
+    gang DomainState power,
+    gang BattleFx fx) {
+
+    edgy (power.clash > 0 &&
+          fx.frame > 24 &&
+          fx.frame <= 72) {
+
+        rl_draw_rectangle(
+            390, 416, 240, 32,
+            32, 19, 48, 240
+        );
+
+        rl_draw_rectangle(
+            650, 416, 240, 32,
+            23, 45, 28, 240
+        );
+
+        rl_draw_text_int(
+            "POWER: ",
+            power.playerClashPower, 0,
+            410, 422, 22,
+            210, 150, 255, 255
+        );
+
+        rl_draw_text_int(
+            "POWER: ",
+            power.enemyClashPower, 0,
+            670, 422, 22,
+            150, 240, 110, 255
+        );
+    }
+}
+
+skibidi drawEnemyAwakening(
+    gang DomainState power,
+    gang BattleFx fx,
+    rizz result) {
+
+    drawEnemyMeter(power);
+
+    drawEnemyIntent(
+        power, fx, result
+    );
+
+    drawEnemyAttackFx(
+        power, fx
+    );
+
+    drawClashPowerValues(
+        power, fx
+    );
+}

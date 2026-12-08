@@ -1,0 +1,225 @@
+skibidi drawClassName(rizz classId, rizz x, rizz y, rizz size) {
+    edgy (classId == 0) {
+        rl_draw_text("Sigma", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (classId == 1) {
+        rl_draw_text("Rizzler", x, y, size, 232, 115, 151, 255);
+    }
+
+    edgy (classId == 2) {
+        rl_draw_text("Gigachad", x, y, size, 112, 165, 217, 255);
+    }
+
+    edgy (classId == 3) {
+        rl_draw_text("Brainrot Sorcerer", x, y, size,
+            172, 131, 233, 255);
+    }
+
+    edgy (classId == 4) {
+        rl_draw_text("Aura Farmer", x, y, size, 126, 208, 164, 255);
+    }
+}
+
+skibidi drawCharacterSprite(rizz atlas, rizz classId,
+                            chad x, chad y) {
+
+    edgy (atlas >= 0) {
+        rl_draw_texture_rec(atlas,
+            classId * 144.0, 0.0, 144.0, 144.0,
+            x, y, 255, 255, 255, 255);
+    }
+}
+
+skibidi drawAura(rizz x, rizz y, rizz aura, rizz maximum,
+                 rizz red, rizz green, rizz blue) {
+
+    rizz intensity = 0;
+
+    edgy (maximum > 0) {
+        intensity = 100 * aura / maximum;
+    }
+
+    edgy (intensity > 100) {
+        intensity = 100;
+    }
+
+    edgy (intensity > 0) {
+        rl_draw_circle(x, y, 68.0,
+            red, green, blue, intensity / 8);
+
+        rl_draw_circle(x, y, 56.0,
+            red, green, blue, intensity / 6);
+
+        rl_draw_circle(x, y, 44.0,
+            red, green, blue, intensity / 4);
+
+        rl_draw_circle(x, y, 32.0,
+            red, green, blue, intensity / 3);
+    }
+}
+
+skibidi drawClassAura(rizz classId, rizz x, rizz y,
+                      rizz aura, rizz maximum) {
+
+    edgy (classId == 0) {
+        drawAura(x, y, aura, maximum, 160, 100, 255);
+    }
+
+    edgy (classId == 1) {
+        drawAura(x, y, aura, maximum, 255, 80, 140);
+    }
+
+    edgy (classId == 2) {
+        drawAura(x, y, aura, maximum, 80, 160, 255);
+    }
+
+    edgy (classId == 3) {
+        drawAura(x, y, aura, maximum, 180, 60, 255);
+    }
+
+    edgy (classId == 4) {
+        drawAura(x, y, aura, maximum, 80, 255, 140);
+    }
+}
+
+skibidi drawClassDescription(rizz classId) {
+
+    edgy (classId == 0) {
+        rl_draw_text("Balanced warrior", 550, 455, 20,
+            234, 199, 122, 255);
+    }
+
+    edgy (classId == 1) {
+        rl_draw_text("Master of Rizz", 550, 455, 20,
+            232, 115, 151, 255);
+    }
+
+    edgy (classId == 2) {
+        rl_draw_text("Unbreakable tank", 550, 455, 20,
+            112, 165, 217, 255);
+    }
+
+    edgy (classId == 3) {
+        rl_draw_text("Forbidden magic", 550, 455, 20,
+            172, 131, 233, 255);
+    }
+
+    edgy (classId == 4) {
+        rl_draw_text("Infinite potential", 550, 455, 20,
+            126, 208, 164, 255);
+    }
+}
+
+skibidi drawClassGauge(rizz y, rizz value, rizz maximum,
+                      rizz red, rizz green, rizz blue) {
+
+    rl_draw_rectangle(815, y + 26, 345, 10,
+        48, 39, 55, 255);
+
+    rizz fill = 345 * value / maximum;
+
+    edgy (fill > 345) {
+        fill = 345;
+    }
+
+    edgy (fill > 0) {
+        rl_draw_rectangle(815, y + 26, fill, 10,
+            red, green, blue, 255);
+    }
+}
+
+skibidi drawPlayerStats(gang Player player) {
+
+    rl_draw_text_int("HP: ", player.maxHp, 0,
+        815, 270, 20, 220, 100, 100, 255);
+    drawClassGauge(270, player.maxHp, 150,
+        220, 100, 100);
+
+    rl_draw_text_int("Aura: ", player.maxAura, 0,
+        815, 318, 20, 172, 131, 233, 255);
+    drawClassGauge(318, player.maxAura, 1800,
+        172, 131, 233);
+
+    rl_draw_text_int("Rizz: ", player.charisma, 0,
+        815, 366, 20, 232, 115, 151, 255);
+    drawClassGauge(366, player.charisma, 20,
+        232, 115, 151);
+
+    rl_draw_text_int("Sigma: ", player.sigma, 0,
+        815, 414, 20, 112, 165, 217, 255);
+    drawClassGauge(414, player.sigma, 20,
+        112, 165, 217);
+
+    rl_draw_text_int("Brainrot: ", player.brainrot, 0,
+        815, 462, 20, 190, 145, 230, 255);
+    drawClassGauge(462, player.brainrot, 20,
+        190, 145, 230);
+
+    rl_draw_text_int("Fanum: ", player.fanum, 0,
+        815, 510, 20, 126, 208, 164, 255);
+    drawClassGauge(510, player.fanum, 10,
+        126, 208, 164);
+}
+
+skibidi drawCharacterSelection(rizz selected,
+                               gang Player player,
+                               rizz atlas) {
+
+    rl_draw_text("CHOOSE YOUR CLASS", 330, 60, 56,
+        234, 199, 122, 255);
+
+    rl_draw_text("Your aura defines your destiny.",
+        410, 140, 24, 150, 140, 160, 255);
+
+    rl_draw_line(80, 190, 1200, 190,
+        128, 82, 60, 255);
+
+    rizz i = 0;
+
+    goon (i < 5) {
+        rizz y = 220 + i * 65;
+
+        edgy (selected == i) {
+            rl_draw_rectangle(78, y - 2, 424, 57,
+                234, 199, 122, 255);
+
+            rl_draw_rectangle(80, y, 420, 53,
+                84, 33, 43, 255);
+
+        } amogus {
+            rl_draw_rectangle(80, y, 420, 53,
+                33, 27, 37, 255);
+        }
+
+        drawClassName(i, 100, y + 14, 26);
+
+        i = i + 1;
+    }
+
+    rl_draw_text("??? - SECRET CLASS", 100, 560, 22,
+        90, 85, 100, 255);
+
+    rl_draw_rectangle(530, 220, 250, 355,
+        33, 27, 37, 255);
+
+    rl_draw_text("CLASS PREVIEW", 550, 240, 22,
+        150, 140, 160, 255);
+
+    drawClassAura(selected, 655, 365,
+        player.maxAura, player.maxAura);
+
+    drawCharacterSprite(atlas, selected, 583.0, 293.0);
+
+    drawClassDescription(selected);
+
+    rl_draw_rectangle(800, 220, 400, 355,
+        33, 27, 37, 255);
+
+    drawClassName(selected, 815, 235, 26);
+
+    drawPlayerStats(player);
+
+    rl_draw_text("UP / DOWN : Choose   ENTER : Confirm",
+        370, 610, 22, 150, 140, 160, 255);
+}

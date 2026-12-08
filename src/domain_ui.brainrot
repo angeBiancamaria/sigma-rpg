@@ -1,0 +1,1020 @@
+skibidi drawDomainMoveName(rizz classId, rizz action,
+                           rizz x, rizz y, rizz size) {
+
+    edgy (action == 0) {
+        rl_draw_text("RIZZ ATTACK", x, y, size,
+            234, 199, 122, 255);
+    }
+
+    edgy (action == 1) {
+        rl_draw_text("MOGGING", x, y, size,
+            172, 131, 233, 255);
+    }
+
+    edgy (action == 2) {
+        rl_draw_text("MEWING", x, y, size,
+            112, 165, 217, 255);
+    }
+
+    edgy (action == 3) {
+        rl_draw_text("AURA FARMING", x, y, size,
+            126, 208, 164, 255);
+    }
+
+    edgy (action == 4) {
+
+        edgy (classId == 0) {
+            rl_draw_text("SIGMA STARE", x, y, size,
+                234, 199, 122, 255);
+        }
+
+        edgy (classId == 1) {
+            rl_draw_text("FATAL RIZZ", x, y, size,
+                232, 115, 151, 255);
+        }
+
+        edgy (classId == 2) {
+            rl_draw_text("IRON JAW", x, y, size,
+                112, 165, 217, 255);
+        }
+
+        edgy (classId == 3) {
+            rl_draw_text("OHIO HEX", x, y, size,
+                190, 100, 255, 255);
+        }
+
+        edgy (classId == 4) {
+            rl_draw_text("GRASS RITUAL", x, y, size,
+                126, 208, 164, 255);
+        }
+    }
+
+    edgy (action == 5) {
+        rl_draw_text("DOMAIN EXPANSION", x, y, size,
+            255, 215, 100, 255);
+    }
+}
+
+skibidi drawDomainMeter(gang DomainState power) {
+
+    rl_draw_text("ULTIMATE CHARGE",
+        80, 25, 18, 234, 199, 122, 255);
+
+    rl_draw_rectangle(80, 50, 250, 12,
+        48, 39, 55, 255);
+
+    rl_draw_rectangle(80, 50,
+        250 * power.charge / 100, 12,
+        234, 199, 122, 255);
+
+    rl_draw_text_int("Charge: ", power.charge, 0,
+        80, 70, 18, 234, 199, 122, 255);
+
+    edgy (power.charge == 100) {
+        rl_draw_text("READY!", 230, 70, 18,
+            255, 215, 100, 255);
+    }
+}
+
+skibidi drawDomainButton(rizz classId, rizz id,
+                         rizz selected,
+                         gang DomainState power) {
+
+    rizz x = 80 + id * 188;
+    rizz available = domainAvailable(power, id);
+
+    edgy (id == selected) {
+        rl_draw_rectangle(x - 2, 564, 182, 50,
+            234, 199, 122, 255);
+    }
+
+    rl_draw_rectangle(x, 566, 178, 46,
+        33, 27, 37, 255);
+
+    edgy (id == selected && available == 1) {
+        rl_draw_rectangle(x, 566, 178, 46,
+            84, 33, 43, 255);
+    }
+
+    edgy (id == 5 && power.charge == 100) {
+        rl_draw_rectangle(x, 566, 178, 46,
+            90, 65, 30, 255);
+    }
+
+    edgy (available == 1) {
+
+        edgy (id == 5) {
+            drawDomainMoveName(classId, id,
+                x + 7, 582, 15);
+        } amogus {
+            drawDomainMoveName(classId, id,
+                x + 12, 581, 18);
+        }
+
+    } amogus {
+
+        edgy (id == 4) {
+            rl_draw_text_int("Cooldown: ",
+                power.cooldown, 0,
+                x + 15, 581, 18,
+                110, 105, 120, 255);
+        }
+
+        edgy (id == 5) {
+            rl_draw_text_int("Charge: ",
+                power.charge, 0,
+                x + 20, 581, 18,
+                110, 105, 120, 255);
+        }
+    }
+}
+
+skibidi drawDomainDescription(gang Player player,
+                              gang DomainState power,
+                              rizz classId,
+                              rizz action) {
+
+    rizz kind = domainKind(classId, action);
+
+    rizz damage = domainBaseDamage(
+        classId, action,
+        player.charisma, player.brainrot
+    );
+
+    rizz heal = domainHeal(classId, action);
+
+    edgy (domainAvailable(power, action) == 0) {
+
+        edgy (action == 4) {
+            rl_draw_text_int(
+                "Class ability recharging. Turns remaining: ",
+                power.cooldown, 0,
+                80, 628, 18,
+                150, 140, 160, 255);
+        }
+
+        edgy (action == 5) {
+            rl_draw_text_int(
+                "Ultimate requires 100 charge. Current: ",
+                power.charge, 0,
+                80, 628, 18,
+                150, 140, 160, 255);
+        }
+
+    } amogus {
+
+        edgy (kind == 0) {
+            rl_draw_text_int("Physical damage: ",
+                damage, 0,
+                80, 628, 18,
+                234, 199, 122, 255);
+        }
+
+        edgy (kind == 1) {
+            rl_draw_text_int("Aura damage: ",
+                damage, 0,
+                80, 628, 18,
+                172, 131, 233, 255);
+        }
+
+        edgy (action == 2) {
+            rl_draw_text(
+                "Halves incoming damage and restores up to 40 Aura.",
+                80, 628, 18,
+                112, 165, 217, 255);
+        }
+
+        edgy (kind == 3) {
+            rl_draw_text_int("Restores up to ",
+                heal, 0,
+                80, 628, 18,
+                126, 208, 164, 255);
+
+            rl_draw_text("Aura",
+                260, 628, 18,
+                126, 208, 164, 255);
+        }
+
+        edgy (action == 4 && classId == 2) {
+            rl_draw_text("Halves incoming damage.",
+                370, 628, 18,
+                112, 165, 217, 255);
+        }
+
+        edgy (action == 5 && classId == 4) {
+            rl_draw_text("Also restores up to 150 Aura.",
+                370, 628, 18,
+                126, 208, 164, 255);
+        }
+
+        edgy (damage > 0) {
+            rl_draw_text_int("Critical chance: ",
+                player.fanum * 3, 0,
+                960, 628, 18,
+                234, 199, 122, 255);
+        }
+    }
+}
+
+skibidi drawClashIntro(rizz atlas,
+                       rizz clashAtlas,
+                       rizz classId,
+                       gang BattleFx fx,
+                       gang DomainState power) {
+
+    rizz i = 0;
+    rizz j = 0;
+    rizz split = 0;
+    rizz lineY = 0;
+    rizz lineX = 0;
+    rizz slide = 0;
+    rizz shake = 0;
+    rizz pulse = 0;
+    rizz flash = 0;
+
+    edgy (power.clash > 0 &&
+          fx.frame > 0 &&
+          fx.frame <= 24) {
+
+        slide = 0;
+
+        edgy (fx.frame < 10) {
+            slide = (10 - fx.frame) * 12;
+        }
+
+        pulse = fxWave(fx.clock, 8);
+        shake = pulse - 4;
+
+        rl_draw_rectangle(0, 0, 1280, 720,
+            14, 9, 23, 255);
+
+        goon (i < 90) {
+
+            split = 760 - i * 2;
+
+            rl_draw_rectangle(
+                0, i * 8, split, 8,
+                56, 23, 84, 255
+            );
+
+            rl_draw_rectangle(
+                split, i * 8,
+                1280 - split, 8,
+                24, 66, 42, 255
+            );
+
+            i = i + 1;
+        }
+
+        rl_draw_circle(
+            290 + shake, 340, 290.0,
+            165, 65, 255, 45
+        );
+
+        rl_draw_circle(
+            1010 - shake, 340, 290.0,
+            90, 255, 100, 45
+        );
+
+        goon (j < 32) {
+
+            lineY = (j * 37 + fx.clock * 17) % 720;
+
+            lineX = 120
+                + (j * 59 + fx.clock * 9) % 400;
+
+            rl_draw_line(
+                0, lineY,
+                lineX, 360 + (lineY - 360) / 2,
+                200, 150, 255, 100
+            );
+
+            rl_draw_line(
+                1280, lineY,
+                1280 - lineX,
+                360 + (lineY - 360) / 2,
+                170, 255, 150, 100
+            );
+
+            j = j + 1;
+        }
+
+        edgy (clashAtlas >= 0) {
+
+            rl_draw_texture_rec(
+                clashAtlas,
+                classId * 576.0,
+                0.0, 576.0, 576.0,
+                (20 - slide + shake) * 1.0,
+                75.0,
+                255, 225, 255, 255
+            );
+
+            rl_draw_texture_rec(
+                clashAtlas,
+                2880.0,
+                0.0, 576.0, 576.0,
+                (684 + slide - shake) * 1.0,
+                75.0,
+                225, 255, 225, 255
+            );
+
+        } amogus {
+
+            drawCharacterSprite(
+                atlas, classId,
+                (245 - slide + shake) * 1.0,
+                280.0
+            );
+
+            drawCharacterSprite(
+                atlas, 5,
+                (895 + slide - shake) * 1.0,
+                280.0
+            );
+        }
+
+        i = 0;
+
+        goon (i < 19) {
+
+            rl_draw_line(
+                751 + i, 0,
+                571 + i, 720,
+                8, 6, 12, 255
+            );
+
+            i = i + 1;
+        }
+
+        rl_draw_line(
+            760, 0, 580, 720,
+            255, 210, 135, 255
+        );
+
+        rl_draw_line(
+            761, 0, 581, 720,
+            255, 210, 135, 255
+        );
+
+        edgy (fx.frame >= 6) {
+
+            rl_draw_circle(
+                670, 360,
+                80.0 + pulse * 2.0,
+                15, 10, 22, 240
+            );
+
+            rl_draw_circle(
+                670, 360,
+                66.0 + pulse * 1.0,
+                234, 199, 122, 40
+            );
+
+            rl_draw_text("VS",
+                619 + shake, 320, 80,
+                255, 230, 170, 255);
+        }
+
+        rl_draw_rectangle(
+            0, 0, 1280, 75,
+            8, 6, 12, 255
+        );
+
+        rl_draw_rectangle(
+            0, 615, 1280, 105,
+            8, 6, 12, 255
+        );
+
+        rl_draw_text("A U R A   S H O W D O W N",
+            374, 25, 30,
+            234, 199, 122, 255);
+
+        drawClassName(
+            classId, 45, 645, 34
+        );
+
+        rl_draw_text("OHIO GOBLIN",
+            960, 645, 34,
+            140, 220, 100, 255);
+
+        edgy (fx.frame >= 20) {
+
+            flash = (fx.frame - 20) * 45;
+
+            rl_draw_rectangle(
+                0, 0, 1280, 720,
+                255, 245, 230, flash
+            );
+        }
+    }
+}
+
+skibidi drawClashBeam(rizz startX, rizz endX,
+                      rizz y, rizz thickness,
+                      rizz red, rizz green, rizz blue) {
+
+    rizz length = endX - startX;
+
+    edgy (length > 0) {
+
+        rl_draw_rectangle(
+            startX, y - thickness - 10,
+            length, thickness * 2 + 20,
+            red, green, blue, 35
+        );
+
+        rl_draw_rectangle(
+            startX, y - thickness,
+            length, thickness * 2,
+            red, green, blue, 75
+        );
+
+        rl_draw_rectangle(
+            startX, y - thickness / 2,
+            length, thickness,
+            red, green, blue, 220
+        );
+
+        rl_draw_rectangle(
+            startX, y - thickness / 5,
+            length, thickness * 2 / 5,
+            255, 245, 230, 255
+        );
+
+        rl_draw_circle(
+            startX, y, thickness * 1.0,
+            red, green, blue, 100
+        );
+
+        rl_draw_circle(
+            endX, y, thickness * 1.0,
+            red, green, blue, 100
+        );
+    }
+}
+
+skibidi drawClashBurst(rizz x, rizz y,
+                       rizz radius, rizz clock,
+                       rizz opacity) {
+
+    rizz i = 0;
+    rizz px = 0;
+    rizz py = 0;
+
+    rl_draw_circle(
+        x, y, radius * 1.0,
+        255, 180, 90, opacity / 4
+    );
+
+    rl_draw_circle(
+        x, y, radius * 0.6,
+        255, 220, 150, opacity / 2
+    );
+
+    rl_draw_circle(
+        x, y, radius * 0.3,
+        255, 250, 230, opacity
+    );
+
+    goon (i < 24) {
+
+        px = x + ((i * 47 + clock * 7)
+            % (radius * 2 + 1)) - radius;
+
+        py = y + ((i * 31 + clock * 3)
+            % (radius * 2 + 1)) - radius;
+
+        rl_draw_line(
+            x, y, px, py,
+            255, 210, 100, opacity / 2
+        );
+
+        rl_draw_circle(
+            px, py,
+            2.0 + (i % 3) * 1.0,
+            255, 235, 180, opacity
+        );
+
+        i = i + 1;
+    }
+}
+
+skibidi drawDomainClash(gang DomainState power,
+                        gang BattleFx fx) {
+
+    rizz phase = 0;
+    rizz center = 640;
+    rizz leftEnd = 390;
+    rizz rightEnd = 884;
+    rizz thickness = 0;
+    rizz pulse = 0;
+    rizz radius = 0;
+    rizz opacity = 255;
+    rizz impactX = 640;
+    rizz rise = 0;
+    rizz i = 0;
+    rizz px = 0;
+    rizz py = 0;
+
+    edgy (power.clash > 0 && fx.frame > 24) {
+
+        phase = fx.frame - 24;
+        pulse = fxWave(fx.clock, 8);
+
+        rl_draw_rectangle(
+            0, 0, 1280, 650,
+            10, 5, 20, 65
+        );
+
+        rl_draw_rectangle(
+            390, 278, 500, 40,
+            25, 20, 35, 245
+        );
+
+        edgy (phase <= 8) {
+
+            radius = 16 + phase * 4 + pulse;
+
+            rl_draw_text(
+                "GATHERING ENERGY...",
+                480, 288, 26,
+                234, 199, 122, 255
+            );
+
+            rl_draw_circle(
+                390, 365, radius * 1.0,
+                172, 80, 255, 75
+            );
+
+            rl_draw_circle(
+                390, 365, radius * 0.5,
+                210, 150, 255, 220
+            );
+
+            rl_draw_circle(
+                884, 365, radius * 1.0,
+                100, 220, 80, 75
+            );
+
+            rl_draw_circle(
+                884, 365, radius * 0.5,
+                180, 255, 130, 220
+            );
+
+            rl_draw_circle(
+                390, 365, radius * 0.25,
+                255, 245, 255, 255
+            );
+
+            rl_draw_circle(
+                884, 365, radius * 0.25,
+                245, 255, 230, 255
+            );
+        }
+
+        edgy (phase >= 9 && phase <= 16) {
+
+            leftEnd = 390 + (phase - 8) * 32;
+
+            rightEnd = 884 - (phase - 8) * 31;
+
+            edgy (leftEnd > 640) {
+                leftEnd = 640;
+            }
+
+            edgy (rightEnd < 640) {
+                rightEnd = 640;
+            }
+
+            thickness = 20 + pulse;
+
+            drawClashBeam(
+                390, leftEnd, 365,
+                thickness, 172, 80, 255
+            );
+
+            drawClashBeam(
+                rightEnd, 884, 365,
+                thickness, 100, 220, 80
+            );
+
+            rl_draw_text(
+                "AURA CLASH!",
+                540, 286, 30,
+                255, 215, 100, 255
+            );
+
+            edgy (phase >= 15) {
+
+                drawClashBurst(
+                    640, 365,
+                    40 + pulse * 3,
+                    fx.clock, 255
+                );
+            }
+        }
+
+        edgy (phase >= 17 && phase <= 32) {
+
+            center = 640 + (pulse - 4) * 12;
+
+            edgy (power.clash == 1 && phase >= 22) {
+
+                center = center
+                    + (phase - 22) * 21;
+            }
+
+            edgy (power.clash == 2 && phase >= 22) {
+
+                center = center
+                    - (phase - 22) * 21;
+            }
+
+            edgy (center < 400) {
+                center = 400;
+            }
+
+            edgy (center > 874) {
+                center = 874;
+            }
+
+            thickness = 28 + pulse * 2;
+
+            drawClashBeam(
+                390, center, 365,
+                thickness, 172, 80, 255
+            );
+
+            drawClashBeam(
+                center, 884, 365,
+                thickness, 100, 220, 80
+            );
+
+            drawClashBurst(
+                center, 365,
+                50 + pulse * 4,
+                fx.clock, 255
+            );
+
+            goon (i < 16) {
+
+                px = 180
+                    + (i * 73 + fx.clock * 13) % 920;
+
+                py = 325
+                    + (i * 43 + fx.clock * 5) % 90;
+
+                rl_draw_line(
+                    px, py, px + 40, py,
+                    255, 240, 200, 120
+                );
+
+                i = i + 1;
+            }
+
+            rl_draw_text(
+                "POWER STRUGGLE!",
+                485, 286, 30,
+                255, 215, 100, 255
+            );
+        }
+
+        edgy (phase >= 33) {
+
+            rise = (phase - 33) * 3;
+
+            edgy (power.clash == 1) {
+
+                impactX = 952;
+
+                edgy (phase <= 38) {
+
+                    drawClashBeam(
+                        390, impactX, 365,
+                        40 + pulse,
+                        172, 80, 255
+                    );
+                }
+
+                rl_draw_text(
+                    "CLASH WON!",
+                    535, 286, 30,
+                    126, 208, 164, 255
+                );
+
+                rl_draw_text_int(
+                    "-", fx.dealt, 0,
+                    920, 340 - rise, 36,
+                    210, 150, 255, 255
+                );
+            }
+
+            edgy (power.clash == 2) {
+
+                impactX = 322;
+
+                edgy (phase <= 38) {
+
+                    drawClashBeam(
+                        impactX, 884, 365,
+                        40 + pulse,
+                        100, 220, 80
+                    );
+                }
+
+                rl_draw_text(
+                    "CLASH LOST!",
+                    535, 286, 30,
+                    255, 90, 90, 255
+                );
+
+                rl_draw_text_int(
+                    "-", fx.received, 0,
+                    290, 340 - rise, 36,
+                    210, 150, 255, 255
+                );
+            }
+
+            edgy (power.clash == 3) {
+
+                impactX = 640;
+
+                rl_draw_text(
+                    "CLASH DRAW!",
+                    535, 286, 30,
+                    234, 199, 122, 255
+                );
+            }
+
+            edgy (phase <= 44) {
+
+                radius = 40 + (phase - 33) * 7;
+
+                opacity = 255
+                    - (phase - 33) * 20;
+
+                drawClashBurst(
+                    impactX, 365,
+                    radius, fx.clock, opacity
+                );
+            }
+
+            edgy (phase <= 35) {
+
+                rl_draw_rectangle(
+                    0, 0, 1280, 720,
+                    255, 240, 210,
+                    90 - (phase - 33) * 30
+                );
+            }
+
+            edgy (fx.gain > 0) {
+
+                rl_draw_text_int(
+                    "+", fx.gain, 0,
+                    285, 395 + rise, 22,
+                    100, 255, 150, 255
+                );
+            }
+
+            edgy (power.critical == 1) {
+
+                rl_draw_text(
+                    "CRITICAL!",
+                    900, 290, 24,
+                    255, 210, 80, 255
+                );
+            }
+        }
+
+    } amogus {
+
+        edgy (power.clash == 0 &&
+              power.lastMove == 5 &&
+              fx.frame > 0 &&
+              fx.frame < 22) {
+
+            rl_draw_rectangle(
+                430, 280, 420, 40,
+                45, 28, 48, 255
+            );
+
+            rl_draw_text(
+                "DOMAIN EXPANSION!",
+                485, 288, 30,
+                255, 215, 100, 255
+            );
+        }
+
+        edgy (power.clash == 0 &&
+              power.critical == 1 &&
+              fx.frame >= 12 &&
+              fx.frame <= 24) {
+
+            rl_draw_text(
+                "CRITICAL!",
+                880, 290, 24,
+                255, 210, 80, 255
+            );
+        }
+    }
+}
+
+skibidi drawDomainPanel(gang Player player,
+                        gang DomainState power,
+                        gang BattleFx fx,
+                        rizz classId,
+                        rizz selected,
+                        rizz turn,
+                        rizz result) {
+
+    rizz i = 0;
+    rizz visibleSelection = selected;
+
+    drawDomainMeter(power);
+
+    edgy (result == 0 || fx.frame > 0) {
+
+        rl_draw_rectangle(
+            76, 458, 1128, 188,
+            16, 14, 22, 255
+        );
+
+        rl_draw_rectangle(
+            80, 460, 1120, 90,
+            33, 27, 37, 255
+        );
+
+        edgy (power.lastMove < 0) {
+
+            rl_draw_text(
+                "The Ohio Goblin challenges your aura!",
+                100, 470, 22,
+                234, 199, 122, 255
+            );
+
+        } amogus {
+
+            rl_draw_text(
+                "LAST MOVE:",
+                100, 470, 20,
+                180, 170, 190, 255
+            );
+
+            drawDomainMoveName(
+                classId, power.lastMove,
+                260, 470, 22
+            );
+        }
+
+        edgy (fx.frame == 0 ||
+              (power.clash == 0 && fx.frame >= 12) ||
+              (power.clash > 0 && fx.frame >= 57)) {
+
+            edgy (power.clash == 1) {
+
+                rl_draw_text(
+                    "CLASH WON!",
+                    100, 510, 22,
+                    126, 208, 164, 255
+                );
+            }
+
+            edgy (power.clash == 2) {
+
+                rl_draw_text(
+                    "CLASH LOST!",
+                    100, 510, 22,
+                    220, 80, 90, 255
+                );
+            }
+
+            edgy (power.clash == 3) {
+
+                rl_draw_text(
+                    "CLASH DRAW!",
+                    100, 510, 22,
+                    234, 199, 122, 255
+                );
+            }
+
+            edgy (power.critical == 1) {
+
+                rl_draw_text(
+                    "CRITICAL HIT!",
+                    620, 470, 22,
+                    255, 215, 100, 255
+                );
+            }
+        }
+
+        edgy (fx.frame > 0) {
+
+            visibleSelection = -1;
+
+            rl_draw_text(
+                "Resolving turn...",
+                900, 510, 20,
+                234, 199, 122, 255
+            );
+
+        } amogus {
+
+            edgy (turn % 2 == 1) {
+
+                rl_draw_text(
+                    "Next: PHYSICAL",
+                    900, 510, 20,
+                    180, 170, 190, 255
+                );
+
+            } amogus {
+
+                rl_draw_text(
+                    "Next: AURA",
+                    900, 510, 20,
+                    172, 131, 233, 255
+                );
+            }
+        }
+
+        goon (i < 6) {
+
+            drawDomainButton(
+                classId, i,
+                visibleSelection, power
+            );
+
+            i = i + 1;
+        }
+
+        edgy (fx.frame == 0) {
+
+            drawDomainDescription(
+                player, power, classId, selected
+            );
+        }
+    }
+
+    drawDomainClash(power, fx);
+}
+
+skibidi drawDomainBattle(gang Player player,
+                         gang Enemy enemy,
+                         rizz classId,
+                         rizz action,
+                         rizz turn,
+                         rizz result,
+                         rizz lastAction,
+                         rizz atlas,
+                         gang BattleFx fx,
+                         gang DomainState power) {
+
+    gang BattleFx visual;
+
+    visual.frame = fx.frame;
+    visual.clock = fx.clock;
+    visual.dealt = fx.dealt;
+    visual.received = fx.received;
+    visual.gain = fx.gain;
+    visual.reply = fx.reply;
+
+    visual.oldPlayerHp = fx.oldPlayerHp;
+    visual.oldPlayerAura = fx.oldPlayerAura;
+    visual.oldEnemyHp = fx.oldEnemyHp;
+    visual.oldEnemyAura = fx.oldEnemyAura;
+
+    edgy (power.clash > 0 && fx.frame > 0) {
+
+        visual.dealt = 0;
+        visual.received = 0;
+        visual.gain = 0;
+        visual.reply = 0;
+
+        edgy (fx.frame < 57) {
+
+            visual.frame = 1;
+
+        } amogus {
+
+            visual.frame = fx.frame - 27;
+        }
+
+        drawBattle(
+            player, enemy,
+            classId, action,
+            turn, result,
+            -1, atlas, visual
+        );
+
+    } amogus {
+
+        drawBattle(
+            player, enemy,
+            classId, action,
+            turn, result,
+            lastAction, atlas, fx
+        );
+    }
+}

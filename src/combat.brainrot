@@ -1,0 +1,74 @@
+rizz resolveTurn(gang Player *player, gang Enemy *enemy,
+                 rizz action, rizz turn) {
+
+    rizz damage = 0;
+    rizz retaliation = 0;
+
+    edgy (action == 0) {
+        damage = player[0].charisma * 2;
+        enemy[0].hp = enemy[0].hp - damage;
+    }
+
+    edgy (action == 1) {
+        damage = 70 + player[0].brainrot * 3;
+        enemy[0].aura = enemy[0].aura - damage;
+    }
+
+    edgy (action == 2) {
+        player[0].aura = player[0].aura + 40;
+    }
+
+    edgy (action == 3) {
+        player[0].aura = player[0].aura + 150;
+    }
+
+    edgy (player[0].aura > player[0].maxAura) {
+        player[0].aura = player[0].maxAura;
+    }
+
+    edgy (enemy[0].hp < 0) {
+        enemy[0].hp = 0;
+    }
+
+    edgy (enemy[0].aura < 0) {
+        enemy[0].aura = 0;
+    }
+
+    edgy (enemy[0].hp == 0 || enemy[0].aura == 0) {
+        bussin 0;
+    }
+
+    edgy (turn % 2 == 1) {
+        retaliation = enemy[0].charisma * 2
+            - player[0].sigma / 2;
+
+        edgy (retaliation < 1) {
+            retaliation = 1;
+        }
+
+        edgy (action == 2) {
+            retaliation = retaliation / 2;
+        }
+
+        player[0].hp = player[0].hp - retaliation;
+
+    } amogus {
+        retaliation = 70 + enemy[0].brainrot * 5;
+
+        edgy (action == 2) {
+            retaliation = retaliation / 2;
+        }
+
+        player[0].aura = player[0].aura - retaliation;
+    }
+
+    edgy (player[0].hp < 0) {
+        player[0].hp = 0;
+    }
+
+    edgy (player[0].aura < 0) {
+        player[0].aura = 0;
+    }
+
+    bussin retaliation;
+}

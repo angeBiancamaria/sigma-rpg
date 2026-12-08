@@ -1,0 +1,44 @@
+gang Player {
+    rizz hp;
+    rizz maxHp;
+    rizz aura;
+    rizz maxAura;
+    rizz level;
+    rizz charisma;
+    rizz sigma;
+    rizz brainrot;
+    rizz fanum;
+    rizz xp;
+};
+
+gang Player createPlayer() {
+    gang Player player;
+
+    player.hp = 100;
+    player.maxHp = 100;
+    player.aura = 1000;
+    player.maxAura = 1000;
+    player.level = 1;
+    player.charisma = 10;
+    player.sigma = 5;
+    player.brainrot = 10;
+    player.fanum = 5;
+    player.xp = 0;
+
+    bussin player;
+}
+
+skibidi displayPlayer(gang Player player, yap *name) {
+    yapping("========= PLAYER STATS =========");
+    yapping("Name: %s", name);
+    yapping("Level: %d", player.level);
+    yapping("HP: %d/%d", player.hp, player.maxHp);
+    yapping("Aura: %d/%d", player.aura, player.maxAura);
+    yapping("Rizz: %d", player.charisma);
+    yapping("Sigma: %d", player.sigma);
+    yapping("Brainrot: %d", player.brainrot);
+    yapping("Fanum: %d", player.fanum);
+    yapping("XP: %d", player.xp);
+    yapping("Rank: NPC");
+    yapping("================================");
+}

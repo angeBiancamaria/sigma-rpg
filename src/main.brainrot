@@ -1,0 +1,34 @@
+#cooked "player.brainrot"
+#cooked "enemies.brainrot"
+
+skibidi main {
+    yapping("================================");
+    yapping("          SIGMA RPG");
+    yapping("      The Battle of Aura");
+    yapping("================================");
+
+    yap name[32];
+
+    yappin("Enter your Sigma name: ");
+    slorp(name);
+
+    gang Player player = createPlayer();
+
+    yapping("");
+    yapping("Welcome, %s!", name);
+    yapping("Your Sigma journey begins...");
+    yapping("");
+
+    displayPlayer(player, name);
+
+    gang Enemy enemy = createOhioGoblin();
+
+    yapping("");
+    yapping("A wild Ohio Goblin appeared!");
+    yapping("");
+
+    yap enemyName[32] = "Ohio Goblin";
+    displayEnemy(enemy, enemyName);
+
+    bussin 0;
+}

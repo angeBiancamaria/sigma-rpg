@@ -1,0 +1,494 @@
+#cooked <raylib>
+#cooked "classes.brainrot"
+#cooked "enemies.brainrot"
+#cooked "combat.brainrot"
+#cooked "scenes/menu.brainrot"
+#cooked "scenes/character.brainrot"
+#cooked "animations.brainrot"
+#cooked "scenes/battle.brainrot"
+#cooked "domain.brainrot"
+#cooked "domain_ui.brainrot"
+#cooked "enemy_ui.brainrot"
+
+skibidi main {
+
+    rl_init_window(
+        1280, 720,
+        "Sigma RPG - The Battle of Aura"
+    );
+
+    rl_set_target_fps(60);
+
+    rizz atlas = rl_load_texture(
+        "assets/sprites/sigma-atlas.png"
+    );
+
+    rizz clashAtlas = rl_load_texture(
+        "assets/sprites/sigma-clash-atlas.png"
+    );
+
+    rizz selected = 0;
+    rizz classSelected = 0;
+    rizz scene = 0;
+    rizz running = 1;
+
+    rizz action = 0;
+    rizz turn = 1;
+    rizz result = 0;
+    rizz lastAction = -1;
+    rizz accepted = 0;
+    rizz animationLimit = 48;
+
+    gang Player player = createClassPlayer(0);
+    gang Enemy enemy = createOhioGoblin();
+
+    gang BattleFx fx;
+    gang DomainState power;
+
+    resetDomain(&power);
+
+    fx.frame = 0;
+    fx.clock = 0;
+    fx.dealt = 0;
+    fx.received = 0;
+    fx.gain = 0;
+    fx.reply = 0;
+
+    fx.oldPlayerHp = 0;
+    fx.oldPlayerAura = 0;
+    fx.oldEnemyHp = 0;
+    fx.oldEnemyAura = 0;
+
+    goon (rl_window_should_close() == L &&
+          running == 1) {
+
+        fx.clock = (fx.clock + 1) % 1200;
+
+        edgy (scene == 0) {
+
+            edgy (rl_is_key_pressed(265) == W) {
+
+                selected = (selected + 3) % 4;
+            }
+
+            edgy (rl_is_key_pressed(264) == W) {
+
+                selected = (selected + 1) % 4;
+            }
+
+            edgy (rl_is_key_pressed(257) == W) {
+
+                edgy (selected == 0) {
+                    scene = 1;
+                }
+
+                edgy (selected == 1) {
+                    scene = 2;
+                }
+
+                edgy (selected == 2) {
+                    scene = 3;
+                }
+
+                edgy (selected == 3) {
+                    running = 0;
+                }
+            }
+
+        } amogus {
+
+            edgy (scene == 1) {
+
+                edgy (rl_is_key_pressed(265) == W) {
+
+                    classSelected =
+                        (classSelected + 4) % 5;
+
+                    updateClassPlayer(
+                        &player, classSelected
+                    );
+                }
+
+                edgy (rl_is_key_pressed(264) == W) {
+
+                    classSelected =
+                        (classSelected + 1) % 5;
+
+                    updateClassPlayer(
+                        &player, classSelected
+                    );
+                }
+
+                edgy (rl_is_key_pressed(257) == W) {
+
+                    updateClassPlayer(
+                        &player, classSelected
+                    );
+
+                    enemy.maxHp = 120;
+                    enemy.maxAura = 650;
+
+                    enemy.hp = enemy.maxHp;
+                    enemy.aura = enemy.maxAura;
+
+                    action = 0;
+                    turn = 1;
+                    result = 0;
+                    lastAction = -1;
+
+                    animationLimit = 48;
+
+                    fx.frame = 0;
+                    fx.dealt = 0;
+                    fx.received = 0;
+                    fx.gain = 0;
+                    fx.reply = 0;
+
+                    resetDomain(&power);
+
+                    planEnemyMove(&power);
+
+                    scene = 4;
+                }
+
+            } amogus {
+
+                edgy (scene == 4) {
+
+                    edgy (fx.frame > 0) {
+
+                        animationLimit = 48;
+
+                        edgy (power.clash > 0) {
+
+                            animationLimit = 72;
+
+                            edgy (fx.clock % 2 == 0) {
+
+                                fx.frame =
+                                    fx.frame + 1;
+                            }
+
+                        } amogus {
+
+                            fx.frame = fx.frame + 1;
+                        }
+
+                        edgy (fx.frame > animationLimit) {
+
+                            fx.frame = 0;
+
+                            edgy (result == 0) {
+
+                                turn = turn + 1;
+                            }
+                        }
+
+                    } amogus {
+
+                        edgy (result == 0) {
+
+                            edgy (rl_is_key_pressed(263) == W) {
+
+                                action =
+                                    (action + 5) % 6;
+                            }
+
+                            edgy (rl_is_key_pressed(262) == W) {
+
+                                action =
+                                    (action + 1) % 6;
+                            }
+
+                            edgy (rl_is_key_pressed(257) == W) {
+
+                                edgy (domainAvailable(
+                                    power, action
+                                ) == 1) {
+
+                                    fx.oldPlayerHp =
+                                        player.hp;
+
+                                    fx.oldPlayerAura =
+                                        player.aura;
+
+                                    fx.oldEnemyHp =
+                                        enemy.hp;
+
+                                    fx.oldEnemyAura =
+                                        enemy.aura;
+
+                                    fx.dealt = 0;
+                                    fx.received = 0;
+                                    fx.gain = 0;
+                                    fx.reply = 0;
+
+                                    accepted = resolveDomainTurn(
+                                        &player,
+                                        &enemy,
+                                        &power,
+                                        classSelected,
+                                        action,
+                                        turn
+                                    );
+
+                                    edgy (accepted == 1) {
+
+                                        lastAction =
+                                            power.visual;
+
+                                        fx.gain = power.gain;
+                                        fx.reply = power.reply;
+
+                                        edgy (lastAction == 0) {
+
+                                            fx.dealt =
+                                                fx.oldEnemyHp
+                                                - enemy.hp;
+                                        }
+
+                                        edgy (lastAction == 1) {
+
+                                            fx.dealt =
+                                                fx.oldEnemyAura
+                                                - enemy.aura;
+                                        }
+
+                                        edgy (fx.reply == 1) {
+
+                                            fx.received =
+                                                fx.oldPlayerHp
+                                                - player.hp;
+                                        }
+
+                                        edgy (fx.reply == 2) {
+
+                                            fx.received =
+                                                fx.oldPlayerAura
+                                                + fx.gain
+                                                - player.aura;
+                                        }
+
+                                        edgy (enemy.hp == 0 ||
+                                              enemy.aura == 0) {
+
+                                            result = 1;
+
+                                            player.xp =
+                                                player.xp
+                                                + enemy.xpReward;
+                                        }
+
+                                        edgy (player.hp == 0 ||
+                                              player.aura == 0) {
+
+                                            result = 2;
+                                        }
+
+                                        fx.frame = 1;
+                                    }
+                                }
+                            }
+
+                        } amogus {
+
+                            edgy (rl_is_key_pressed(257) == W) {
+
+                                updateClassPlayer(
+                                    &player, classSelected
+                                );
+
+                                resetDomain(&power);
+
+                                scene = 0;
+                            }
+                        }
+                    }
+                }
+            }
+
+            edgy (rl_is_key_pressed(259) == W) {
+
+                edgy (scene == 4) {
+
+                    edgy (fx.frame == 0) {
+
+                        updateClassPlayer(
+                            &player, classSelected
+                        );
+
+                        resetDomain(&power);
+
+                        scene = 1;
+                    }
+
+                } amogus {
+
+                    scene = 0;
+                }
+            }
+        }
+
+        rl_begin_drawing();
+
+        rl_clear_background(
+            16, 14, 22, 255
+        );
+
+        edgy (scene == 0) {
+
+            drawMenu(selected);
+        }
+
+        edgy (scene == 1) {
+
+            drawCharacterSelection(
+                classSelected,
+                player,
+                atlas
+            );
+        }
+
+        edgy (scene == 2) {
+
+            rl_draw_text(
+                "NO SAVE FOUND",
+                430, 280, 48,
+                216, 106, 118, 255
+            );
+        }
+
+        edgy (scene == 3) {
+
+            rl_draw_text(
+                "SETTINGS",
+                500, 220, 48,
+                234, 199, 122, 255
+            );
+
+            rl_draw_text(
+                "Coming soon...",
+                530, 320, 28,
+                220, 220, 220, 255
+            );
+        }
+
+        edgy (scene == 4) {
+
+            drawDomainBattle(
+                player,
+                enemy,
+                classSelected,
+                action,
+                turn,
+                result,
+                lastAction,
+                atlas,
+                fx,
+                power
+            );
+
+            drawDomainPanel(
+                player,
+                power,
+                fx,
+                classSelected,
+                action,
+                turn,
+                result
+            );
+
+            drawEnemyAwakening(
+                power,
+                fx,
+                result
+            );
+        }
+
+        rl_draw_line(
+            40, 650, 1240, 650,
+            70, 45, 55, 255
+        );
+
+        rl_draw_text(
+            "PHP never die.",
+            30, 670, 18,
+            160, 80, 95, 255
+        );
+
+        edgy (scene == 4 && fx.frame > 0) {
+
+            edgy (power.clash > 0) {
+
+                rl_draw_text(
+                    "ABSOLUTE CINEMA II - AURA SHOWDOWN",
+                    380, 670, 18,
+                    234, 199, 122, 255
+                );
+
+            } amogus {
+
+                rl_draw_text(
+                    "ABSOLUTE CINEMA IN PROGRESS...",
+                    450, 670, 18,
+                    234, 199, 122, 255
+                );
+            }
+
+        } amogus {
+
+            edgy (scene == 4 && result == 0) {
+
+                rl_draw_text(
+                    "LEFT / RIGHT : Choose   ENTER : Attack",
+                    380, 670, 18,
+                    130, 120, 140, 255
+                );
+
+            } amogus {
+
+                rl_draw_text(
+                    "Powered by BrainrotLang & Raylib",
+                    450, 670, 18,
+                    130, 120, 140, 255
+                );
+            }
+
+            edgy (scene != 0) {
+
+                rl_draw_text(
+                    "BACKSPACE : Back",
+                    1030, 670, 18,
+                    150, 140, 160, 255
+                );
+            }
+        }
+
+        edgy (scene == 4) {
+
+            drawClashIntro(
+                atlas,
+                clashAtlas,
+                classSelected,
+                fx,
+                power
+            );
+        }
+
+        rl_end_drawing();
+    }
+
+    edgy (atlas >= 0) {
+
+        rl_unload_texture(atlas);
+    }
+
+    edgy (clashAtlas >= 0) {
+
+        rl_unload_texture(clashAtlas);
+    }
+
+    rl_close_window();
+
+    bussin 0;
+}

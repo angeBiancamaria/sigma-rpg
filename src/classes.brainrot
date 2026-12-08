@@ -1,0 +1,60 @@
+#cooked "player.brainrot"
+
+gang Player createClassPlayer(rizz classId) {
+    gang Player player = createPlayer();
+
+    edgy (classId == 1) {
+        player.maxHp = 80;
+        player.maxAura = 1100;
+        player.charisma = 18;
+        player.sigma = 3;
+        player.brainrot = 8;
+        player.fanum = 8;
+    }
+
+    edgy (classId == 2) {
+        player.maxHp = 150;
+        player.maxAura = 700;
+        player.charisma = 12;
+        player.sigma = 15;
+        player.brainrot = 3;
+        player.fanum = 3;
+    }
+
+    edgy (classId == 3) {
+        player.maxHp = 70;
+        player.maxAura = 1400;
+        player.charisma = 5;
+        player.sigma = 3;
+        player.brainrot = 20;
+        player.fanum = 5;
+    }
+
+    edgy (classId == 4) {
+        player.maxHp = 90;
+        player.maxAura = 1800;
+        player.charisma = 7;
+        player.sigma = 5;
+        player.brainrot = 8;
+        player.fanum = 4;
+    }
+
+    player.hp = player.maxHp;
+    player.aura = player.maxAura;
+
+    bussin player;
+}
+skibidi updateClassPlayer(gang Player *player, rizz classId) {
+    gang Player updated = createClassPlayer(classId);
+
+    player[0].hp = updated.hp;
+    player[0].maxHp = updated.maxHp;
+    player[0].aura = updated.aura;
+    player[0].maxAura = updated.maxAura;
+    player[0].level = updated.level;
+    player[0].charisma = updated.charisma;
+    player[0].sigma = updated.sigma;
+    player[0].brainrot = updated.brainrot;
+    player[0].fanum = updated.fanum;
+    player[0].xp = updated.xp;
+}

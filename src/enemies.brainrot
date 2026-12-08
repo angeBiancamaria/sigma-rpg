@@ -1,0 +1,38 @@
+gang Enemy {
+    rizz hp;
+    rizz maxHp;
+    rizz aura;
+    rizz maxAura;
+    rizz level;
+    rizz charisma;
+    rizz sigma;
+    rizz brainrot;
+    rizz fanum;
+    rizz xpReward;
+};
+
+gang Enemy createOhioGoblin() {
+    gang Enemy enemy;
+
+    enemy.hp = 60;
+    enemy.maxHp = 60;
+    enemy.aura = 400;
+    enemy.maxAura = 400;
+    enemy.level = 1;
+    enemy.charisma = 6;
+    enemy.sigma = 3;
+    enemy.brainrot = 8;
+    enemy.fanum = 2;
+    enemy.xpReward = 50;
+
+    bussin enemy;
+}
+
+skibidi displayEnemy(gang Enemy enemy, yap *name) {
+    yapping("========== ENEMY STATS =========");
+    yapping("Name: %s", name);
+    yapping("Level: %d", enemy.level);
+    yapping("HP: %d/%d", enemy.hp, enemy.maxHp);
+    yapping("Aura: %d/%d", enemy.aura, enemy.maxAura);
+    yapping("================================");
+}

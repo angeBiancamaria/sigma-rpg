@@ -1,0 +1,520 @@
+gang DomainState {
+    rizz charge;
+    rizz cooldown;
+    rizz critical;
+    rizz clash;
+    rizz visual;
+    rizz gain;
+    rizz reply;
+    rizz lastMove;
+
+    rizz enemyCharge;
+    rizz enemyCooldown;
+    rizz enemyMove;
+    rizz enemyLastMove;
+    rizz enemyCritical;
+
+    rizz playerClashPower;
+    rizz enemyClashPower;
+};
+
+skibidi resetDomain(gang DomainState *power) {
+
+    power[0].charge = 30;
+    power[0].cooldown = 0;
+    power[0].critical = 0;
+    power[0].clash = 0;
+    power[0].visual = 0;
+    power[0].gain = 0;
+    power[0].reply = 0;
+    power[0].lastMove = -1;
+
+    power[0].enemyCharge = 30;
+    power[0].enemyCooldown = 0;
+    power[0].enemyMove = 0;
+    power[0].enemyLastMove = -1;
+    power[0].enemyCritical = 0;
+
+    power[0].playerClashPower = 0;
+    power[0].enemyClashPower = 0;
+}
+
+rizz domainKind(rizz classId, rizz action) {
+
+    edgy (action < 4) {
+        bussin action;
+    }
+
+    edgy (action == 4) {
+
+        edgy (classId == 1 || classId == 2) {
+            bussin 0;
+        }
+
+        edgy (classId == 4) {
+            bussin 3;
+        }
+
+        bussin 1;
+    }
+
+    edgy (classId == 1 || classId == 2) {
+        bussin 0;
+    }
+
+    bussin 1;
+}
+
+rizz domainBaseDamage(rizz classId, rizz action,
+                      rizz charisma, rizz brainrot) {
+
+    edgy (action == 0) {
+        bussin charisma * 2;
+    }
+
+    edgy (action == 1) {
+        bussin 70 + brainrot * 3;
+    }
+
+    edgy (action == 4) {
+
+        edgy (classId == 0) {
+            bussin 120 + brainrot * 3;
+        }
+
+        edgy (classId == 1) {
+            bussin charisma * 3;
+        }
+
+        edgy (classId == 2) {
+            bussin charisma * 2;
+        }
+
+        edgy (classId == 3) {
+            bussin 100 + brainrot * 5;
+        }
+
+        bussin 0;
+    }
+
+    edgy (action == 5) {
+
+        edgy (classId == 1 || classId == 2) {
+            bussin 50 + charisma * 3;
+        }
+
+        bussin 200 + brainrot * 5;
+    }
+
+    bussin 0;
+}
+
+rizz domainHeal(rizz classId, rizz action) {
+
+    edgy (action == 2) {
+        bussin 40;
+    }
+
+    edgy (action == 3) {
+        bussin 150;
+    }
+
+    edgy (action == 4 && classId == 4) {
+        bussin 250;
+    }
+
+    edgy (action == 5 && classId == 4) {
+        bussin 150;
+    }
+
+    bussin 0;
+}
+
+rizz domainGuard(rizz classId, rizz action) {
+
+    edgy (action == 2) {
+        bussin 1;
+    }
+
+    edgy (action == 4 && classId == 2) {
+        bussin 1;
+    }
+
+    bussin 0;
+}
+
+rizz domainAvailable(gang DomainState power,
+                     rizz action) {
+
+    edgy (action == 4 && power.cooldown > 0) {
+        bussin 0;
+    }
+
+    edgy (action == 5 && power.charge < 100) {
+        bussin 0;
+    }
+
+    bussin 1;
+}
+
+skibidi planEnemyMove(gang DomainState *power) {
+
+    rizz roll = 0;
+
+    edgy (power[0].enemyCharge >= 100) {
+
+        power[0].enemyMove = 3;
+
+    } amogus {
+
+        roll = gamba(100);
+
+        edgy (roll < 45) {
+
+            power[0].enemyMove = 0;
+
+        } amogus {
+
+            edgy (roll < 80) {
+
+                power[0].enemyMove = 1;
+
+            } amogus {
+
+                edgy (power[0].enemyCooldown == 0) {
+
+                    power[0].enemyMove = 2;
+
+                } amogus {
+
+                    power[0].enemyMove = 1;
+                }
+            }
+        }
+    }
+}
+
+rizz enemyBaseDamage(gang Enemy enemy,
+                     rizz move) {
+
+    edgy (move == 0) {
+        bussin enemy.charisma * 2;
+    }
+
+    edgy (move == 1) {
+        bussin 70 + enemy.brainrot * 5;
+    }
+
+    edgy (move == 2) {
+        bussin enemy.charisma * 3;
+    }
+
+    edgy (move == 3) {
+        bussin 230 + enemy.brainrot * 5;
+    }
+
+    bussin 0;
+}
+
+skibidi finishEnemyMove(gang DomainState *power) {
+
+    edgy (power[0].enemyMove == 2) {
+
+        power[0].enemyCooldown = 2;
+
+    } amogus {
+
+        edgy (power[0].enemyCooldown > 0) {
+
+            power[0].enemyCooldown =
+                power[0].enemyCooldown - 1;
+        }
+    }
+
+    edgy (power[0].enemyMove == 3) {
+
+        power[0].enemyCharge = 0;
+
+    } amogus {
+
+        power[0].enemyCharge =
+            power[0].enemyCharge + 35;
+
+        edgy (power[0].enemyCharge > 100) {
+
+            power[0].enemyCharge = 100;
+        }
+    }
+
+    planEnemyMove(power);
+}
+
+rizz resolveDomainTurn(gang Player *player,
+                       gang Enemy *enemy,
+                       gang DomainState *power,
+                       rizz classId,
+                       rizz action,
+                       rizz turn) {
+
+    rizz damage = 0;
+    rizz retaliation = 0;
+    rizz guard = 0;
+    rizz kind = 0;
+    rizz heal = 0;
+    rizz chance = 0;
+    rizz roll = 0;
+    rizz enemyAction = 0;
+    rizz clashDamage = 0;
+
+    edgy (action == 4 && power[0].cooldown > 0) {
+        bussin 0;
+    }
+
+    edgy (action == 5 && power[0].charge < 100) {
+        bussin 0;
+    }
+
+    power[0].critical = 0;
+    power[0].clash = 0;
+    power[0].gain = 0;
+    power[0].reply = 0;
+    power[0].lastMove = action;
+
+    power[0].enemyCritical = 0;
+    power[0].enemyLastMove = -1;
+
+    power[0].playerClashPower = 0;
+    power[0].enemyClashPower = 0;
+
+    enemyAction = power[0].enemyMove;
+
+    kind = domainKind(classId, action);
+
+    power[0].visual = kind;
+
+    damage = domainBaseDamage(
+        classId, action,
+        player[0].charisma,
+        player[0].brainrot
+    );
+
+    heal = domainHeal(classId, action);
+
+    guard = domainGuard(classId, action);
+
+    edgy (damage > 0) {
+
+        chance = player[0].fanum * 3;
+
+        edgy (chance > 100) {
+            chance = 100;
+        }
+
+        roll = gamba(100);
+
+        edgy (roll < chance) {
+
+            power[0].critical = 1;
+
+            damage = damage * 3 / 2;
+        }
+    }
+
+    edgy (action == 4) {
+
+        power[0].cooldown = 2;
+
+    } amogus {
+
+        edgy (power[0].cooldown > 0) {
+
+            power[0].cooldown =
+                power[0].cooldown - 1;
+        }
+    }
+
+    edgy (action == 5) {
+
+        power[0].charge = 0;
+
+    } amogus {
+
+        power[0].charge =
+            power[0].charge + 35;
+
+        edgy (power[0].charge > 100) {
+
+            power[0].charge = 100;
+        }
+    }
+
+    edgy (player[0].aura + heal >
+          player[0].maxAura) {
+
+        heal = player[0].maxAura
+            - player[0].aura;
+    }
+
+    player[0].aura =
+        player[0].aura + heal;
+
+    power[0].gain = heal;
+
+    edgy (action == 5 && enemyAction == 3) {
+
+        power[0].visual = 1;
+
+        power[0].enemyLastMove = 3;
+
+        retaliation = enemyBaseDamage(
+            enemy[0], enemyAction
+        );
+
+        roll = gamba(100);
+
+        edgy (roll < enemy[0].fanum * 3) {
+
+            power[0].enemyCritical = 1;
+
+            retaliation =
+                retaliation * 3 / 2;
+        }
+
+        edgy (kind == 0) {
+
+            damage = damage * 5 / 2;
+        }
+
+        power[0].playerClashPower = damage;
+        power[0].enemyClashPower = retaliation;
+
+        edgy (damage > retaliation) {
+
+            power[0].clash = 1;
+
+            clashDamage = damage - retaliation;
+
+            enemy[0].aura =
+                enemy[0].aura - clashDamage;
+        }
+
+        edgy (damage < retaliation) {
+
+            power[0].clash = 2;
+            power[0].reply = 2;
+
+            clashDamage = retaliation - damage;
+
+            player[0].aura =
+                player[0].aura - clashDamage;
+        }
+
+        edgy (damage == retaliation) {
+
+            power[0].clash = 3;
+        }
+
+        edgy (enemy[0].aura < 0) {
+            enemy[0].aura = 0;
+        }
+
+        edgy (player[0].aura < 0) {
+            player[0].aura = 0;
+        }
+
+        finishEnemyMove(power);
+
+        bussin 1;
+    }
+
+    edgy (kind == 0) {
+
+        enemy[0].hp =
+            enemy[0].hp - damage;
+    }
+
+    edgy (kind == 1) {
+
+        enemy[0].aura =
+            enemy[0].aura - damage;
+    }
+
+    edgy (enemy[0].hp < 0) {
+        enemy[0].hp = 0;
+    }
+
+    edgy (enemy[0].aura < 0) {
+        enemy[0].aura = 0;
+    }
+
+    edgy (enemy[0].hp == 0 ||
+          enemy[0].aura == 0) {
+
+        bussin 1;
+    }
+
+    power[0].enemyLastMove = enemyAction;
+
+    retaliation = enemyBaseDamage(
+        enemy[0], enemyAction
+    );
+
+    chance = enemy[0].fanum * 3;
+
+    edgy (chance > 100) {
+        chance = 100;
+    }
+
+    roll = gamba(100);
+
+    edgy (roll < chance) {
+
+        power[0].enemyCritical = 1;
+
+        retaliation =
+            retaliation * 3 / 2;
+    }
+
+    edgy (enemyAction == 0 ||
+          enemyAction == 2) {
+
+        power[0].reply = 1;
+
+        retaliation = retaliation
+            - player[0].sigma / 2;
+
+        edgy (retaliation < 1) {
+            retaliation = 1;
+        }
+
+        edgy (guard == 1) {
+            retaliation = retaliation / 2;
+        }
+
+        player[0].hp =
+            player[0].hp - retaliation;
+
+    } amogus {
+
+        power[0].reply = 2;
+
+        edgy (guard == 1) {
+            retaliation = retaliation / 2;
+        }
+
+        player[0].aura =
+            player[0].aura - retaliation;
+    }
+
+    edgy (player[0].hp < 0) {
+        player[0].hp = 0;
+    }
+
+    edgy (player[0].aura < 0) {
+        player[0].aura = 0;
+    }
+
+    finishEnemyMove(power);
+
+    bussin 1;
+}
