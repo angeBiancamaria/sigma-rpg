@@ -1,4 +1,5 @@
 #cooked <raylib>
+#cooked <sigma_native>
 #cooked "classes.brainrot"
 #cooked "enemies.brainrot"
 #cooked "combat.brainrot"
@@ -11,6 +12,7 @@
 #cooked "enemy_ui.brainrot"
 #cooked "audio.brainrot"
 #cooked "input.brainrot"
+#cooked "mouse.brainrot"
 
 skibidi main {
 
@@ -73,6 +75,18 @@ skibidi main {
     fx.oldEnemyHp = 0;
     fx.oldEnemyAura = 0;
 
+    rizz mx = 0;
+    rizz my = 0;
+    rizz previousMouseX = -1;
+    rizz previousMouseY = -1;
+    rizz mouseMoved = 0;
+    rizz mouseClicked = 0;
+    rizz mouseHeld = 0;
+    rizz mouseConfirm = 0;
+    rizz mouseBack = 0;
+    rizz mouseLayout = 0;
+    rizz mouseTarget = -1;
+    rizz mouseDrag = -1;
     goon (rl_window_should_close() == L &&
           running == 1) {
 
@@ -80,6 +94,210 @@ skibidi main {
 
         activeScene = scene;
         confirmAction = 0;
+
+        mx = sigma_mouse_x();
+        my = sigma_mouse_y();
+
+        mouseMoved = 0;
+        mouseClicked = 0;
+        mouseHeld = 0;
+        mouseConfirm = 0;
+        mouseBack = 0;
+        mouseLayout = 0;
+        mouseTarget = -1;
+
+        edgy (mx != previousMouseX ||
+              my != previousMouseY) {
+            mouseMoved = 1;
+        }
+
+        previousMouseX = mx + 0;
+        previousMouseY = my + 0;
+
+        edgy (sigma_mouse_pressed(0) == W) {
+            mouseClicked = 1;
+        }
+
+        edgy (sigma_mouse_down(0) == W) {
+            mouseHeld = 1;
+        }
+
+        edgy (activeScene != 0 &&
+              mouseClicked == 1) {
+
+            mouseBack = mouseInside(
+                mx, my, 1020, 660, 225, 42
+            );
+        }
+
+        edgy (activeScene == 0 &&
+              (mouseMoved == 1 ||
+               mouseClicked == 1)) {
+
+            mouseTarget = mouseGetRow(
+                mx, my, 440, 290,
+                400, 54, 70, 4
+            );
+
+            edgy (mouseTarget >= 0) {
+                selected = mouseTarget;
+                mouseConfirm = mouseClicked;
+            }
+        }
+
+        edgy (activeScene == 1 &&
+              (mouseMoved == 1 ||
+               mouseClicked == 1)) {
+
+            mouseTarget = mouseGetRow(
+                mx, my, 80, 220,
+                420, 53, 65, 5
+            );
+
+            edgy (mouseTarget >= 0) {
+
+                edgy (classSelected != mouseTarget) {
+                    classSelected = mouseTarget;
+                    updateClassPlayer(
+                        &player, classSelected
+                    );
+                }
+
+                mouseConfirm = mouseClicked;
+            }
+        }
+
+
+        edgy (mouseHeld == 0 || activeScene != 3) {
+            mouseDrag = -1;
+        }
+
+        edgy (activeScene == 3) {
+
+            edgy (mouseMoved == 1 ||
+                  mouseClicked == 1) {
+
+                mouseTarget = mouseGetRow(
+                    mx, my, 290, 215,
+                    700, 70, 85, 3
+                );
+
+                edgy (mouseTarget >= 0 &&
+                      mouseDrag < 0) {
+
+                    settingsSelected = mouseTarget;
+
+                    edgy (mouseClicked == 1 &&
+                          mx >= 620 && mx <= 890) {
+
+                        mouseDrag = mouseTarget;
+                    }
+                }
+
+                edgy (mouseInside(
+                    mx, my, 290, 480, 700, 65
+                ) == 1 && mouseDrag < 0) {
+
+                    settingsSelected = 3;
+                    mouseConfirm = mouseClicked;
+                }
+
+                edgy (mouseInside(
+                    mx, my, 290, 550, 700, 48
+                ) == 1 && mouseDrag < 0) {
+
+                    settingsSelected = 4;
+                    mouseConfirm = mouseClicked;
+                }
+            }
+
+            edgy (mouseDrag >= 0 &&
+                  (mouseHeld == 1 ||
+                   mouseClicked == 1)) {
+
+                settingsSelected = mouseDrag;
+
+                edgy (mouseDrag == 0) {
+                    sound.masterVolume = mouseVolume(mx);
+                }
+
+                edgy (mouseDrag == 1) {
+                    sound.musicVolume = mouseVolume(mx);
+                }
+
+                edgy (mouseDrag == 2) {
+                    sound.sfxVolume = mouseVolume(mx);
+                }
+            }
+        }
+
+
+        edgy (activeScene == 5 &&
+              controls.editing < 0 &&
+              (mouseMoved == 1 ||
+               mouseClicked == 1)) {
+
+            edgy (mouseInside(
+                mx, my, 290, 138, 700, 48
+            ) == 1) {
+
+                controls.selected = 0;
+
+                edgy (mouseClicked == 1) {
+
+                    inputDefaults(
+                        &controls,
+                        1 - controls.layout
+                    );
+
+                    audioPlay(sound, 0);
+                }
+            }
+
+            mouseTarget = mouseGetRow(
+                mx, my, 290, 198,
+                700, 48, 55, 6
+            );
+
+            edgy (mouseTarget >= 0) {
+
+                controls.selected = mouseTarget + 1;
+                mouseConfirm = mouseClicked;
+            }
+
+            edgy (mouseInside(
+                mx, my, 290, 535, 700, 48
+            ) == 1) {
+
+                controls.selected = 7;
+                mouseConfirm = mouseClicked;
+            }
+        }
+
+        edgy (activeScene == 4 &&
+              fx.frame == 0) {
+
+            edgy (result == 0 &&
+                  (mouseMoved == 1 ||
+                   mouseClicked == 1)) {
+
+                mouseTarget = mouseGetAttack(mx, my);
+
+                edgy (mouseTarget >= 0) {
+                    action = mouseTarget;
+                    mouseConfirm = mouseClicked;
+                }
+            }
+
+            edgy (result != 0 &&
+                  mouseClicked == 1) {
+
+                mouseConfirm = mouseInside(
+                    mx, my, 450, 660, 380, 42
+                );
+            }
+        }
+
 
         edgy (activeScene == 0) {
 
@@ -97,7 +315,7 @@ skibidi main {
                 audioPlay(sound, 0);
             }
 
-            edgy (rl_is_key_pressed(inputConfirm()) == W) {
+            edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                 audioPlay(sound, 0);
 
@@ -148,7 +366,7 @@ skibidi main {
                 audioPlay(sound, 0);
             }
 
-            edgy (rl_is_key_pressed(inputConfirm()) == W) {
+            edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                 updateClassPlayer(
                     &player, classSelected
@@ -181,7 +399,7 @@ skibidi main {
                 scene = 4;
             }
 
-            edgy (rl_is_key_pressed(inputBack()) == W) {
+            edgy ((rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                 audioPlay(sound, 0);
 
@@ -191,7 +409,7 @@ skibidi main {
 
         edgy (activeScene == 2) {
 
-            edgy (rl_is_key_pressed(inputBack()) == W) {
+            edgy ((rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                 audioPlay(sound, 0);
 
@@ -238,7 +456,7 @@ skibidi main {
                 }
             }
 
-            edgy (rl_is_key_pressed(inputConfirm()) == W) {
+            edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                 edgy (settingsSelected == 3) {
 
@@ -258,7 +476,7 @@ skibidi main {
                 }
             }
 
-            edgy (rl_is_key_pressed(inputBack()) == W) {
+            edgy ((rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                 audioPlay(sound, 0);
 
@@ -272,7 +490,7 @@ skibidi main {
 
                 capturedKey = inputCaptureKey();
 
-                edgy (rl_is_key_pressed(inputBack()) == W) {
+                edgy ((rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                     controls.editing = -1;
 
@@ -326,7 +544,7 @@ skibidi main {
                     }
                 }
 
-                edgy (rl_is_key_pressed(inputConfirm()) == W) {
+                edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                     edgy (controls.selected >= 1 &&
                           controls.selected <= 6) {
@@ -348,7 +566,7 @@ skibidi main {
                     }
                 }
 
-                edgy (rl_is_key_pressed(inputBack()) == W) {
+                edgy ((rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                     settingsSelected = 4;
 
@@ -483,7 +701,7 @@ skibidi main {
                         confirmAction = 1;
                     }
 
-                    edgy (rl_is_key_pressed(inputConfirm()) == W) {
+                    edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                         confirmAction = 1;
                     }
@@ -582,7 +800,7 @@ skibidi main {
 
                 } amogus {
 
-                    edgy (rl_is_key_pressed(inputConfirm()) == W) {
+                    edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
 
                         updateClassPlayer(
                             &player, classSelected
@@ -598,7 +816,7 @@ skibidi main {
 
                 edgy (scene == 4 &&
                       fx.frame == 0 &&
-                      rl_is_key_pressed(inputBack()) == W) {
+                      (rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
 
                     updateClassPlayer(
                         &player, classSelected
@@ -784,6 +1002,12 @@ skibidi main {
                 power
             );
         }
+
+
+
+        drawMouseFooter(
+            scene, result, fx.frame, mx, my
+        );
 
         rl_end_drawing();
     }

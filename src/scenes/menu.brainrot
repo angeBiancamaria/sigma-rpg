@@ -45,7 +45,7 @@ skibidi drawMenu(rizz selected) {
     rl_draw_text("EXIT", 610, 516, 24,
         195, 185, 201, 255);
 
-    rl_draw_text("v0.1.0 - First Rizz", 1010, 25, 20,
+    rl_draw_text("v0.7.0-dev - Quality of Rizz", 1010, 25, 20,
         130, 120, 140, 255);
 
     rl_draw_text("UP / DOWN : Navigate   ENTER : Select",

@@ -1,0 +1,141 @@
+rizz mouseInside(rizz mx, rizz my,
+                 rizz x, rizz y,
+                 rizz width, rizz height) {
+
+    edgy (mx >= x && mx < x + width &&
+          my >= y && my < y + height) {
+
+        bussin 1;
+    }
+
+    bussin 0;
+}
+
+rizz mouseGetRow(rizz mx, rizz my,
+                 rizz x, rizz y,
+                 rizz width, rizz height,
+                 rizz spacing, rizz count) {
+
+    rizz i = 0;
+
+    goon (i < count) {
+
+        edgy (mouseInside(
+            mx, my,
+            x, y + i * spacing,
+            width, height
+        ) == 1) {
+
+            bussin i;
+        }
+
+        i = i + 1;
+    }
+
+    bussin -1;
+}
+
+rizz mouseGetAttack(rizz mx, rizz my) {
+
+    rizz i = 0;
+
+    goon (i < 6) {
+
+        edgy (mouseInside(
+            mx, my,
+            80 + i * 188, 566,
+            178, 46
+        ) == 1) {
+
+            bussin i;
+        }
+
+        i = i + 1;
+    }
+
+    bussin -1;
+}
+
+rizz mouseVolume(rizz mx) {
+
+    rizz value = (mx - 630) * 100 / 250;
+
+    edgy (value < 0) {
+        value = 0;
+    }
+
+    edgy (value > 100) {
+        value = 100;
+    }
+
+    bussin value;
+}
+
+skibidi drawMouseBack(rizz mx, rizz my) {
+
+    edgy (mouseInside(
+        mx, my, 1020, 660, 225, 42
+    ) == 1) {
+
+        rl_draw_rectangle(
+            1020, 660, 225, 42,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        1022, 662, 221, 38,
+        45, 30, 50, 255
+    );
+
+    rl_draw_text(
+        "BACK / BACKSPACE",
+        1040, 673, 18,
+        234, 199, 122, 255
+    );
+}
+
+skibidi drawMouseResult(rizz mx, rizz my) {
+
+    edgy (mouseInside(
+        mx, my, 450, 660, 380, 42
+    ) == 1) {
+
+        rl_draw_rectangle(
+            450, 660, 380, 42,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        452, 662, 376, 38,
+        60, 35, 55, 255
+    );
+
+    rl_draw_text(
+        "RETURN TO MENU",
+        550, 672, 20,
+        234, 199, 122, 255
+    );
+}
+
+skibidi drawMouseFooter(rizz scene,
+                        rizz result,
+                        rizz frame,
+                        rizz mx, rizz my) {
+
+    edgy (scene != 0) {
+
+        edgy (scene != 4 || frame == 0) {
+
+            drawMouseBack(mx, my);
+        }
+    }
+
+    edgy (scene == 4 &&
+          result != 0 &&
+          frame == 0) {
+
+        drawMouseResult(mx, my);
+    }
+}
