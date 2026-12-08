@@ -23,6 +23,9 @@ skibidi main {
 
     rl_set_target_fps(60);
 
+    rizz viewStatus = sigma_view_init();
+    rizz fullscreenMode = 0;
+
     rizz atlas = rl_load_texture(
         "assets/sprites/sigma-atlas.png"
     );
@@ -93,6 +96,11 @@ skibidi main {
         fx.clock = (fx.clock + 1) % 1200;
 
         activeScene = scene;
+
+        edgy (rl_is_key_pressed(300) == W) {
+
+            fullscreenMode = sigma_view_toggle();
+        }
         confirmAction = 0;
 
         mx = sigma_mouse_x();
@@ -299,6 +307,22 @@ skibidi main {
         }
 
 
+        edgy (activeScene == 3 &&
+              mouseDrag < 0 &&
+              (mouseMoved == 1 || mouseClicked == 1)) {
+
+            edgy (mouseInside(
+                mx, my, 290, 600, 700, 45
+            ) == 1) {
+
+                settingsSelected = 5;
+
+                edgy (mouseClicked == 1) {
+                    mouseConfirm = 1;
+                }
+            }
+        }
+
         edgy (activeScene == 0) {
 
             edgy (rl_is_key_pressed(inputUp()) == W) {
@@ -422,7 +446,7 @@ skibidi main {
             edgy (rl_is_key_pressed(inputUp()) == W) {
 
                 settingsSelected =
-                    (settingsSelected + 4) % 5;
+                    (settingsSelected + 5) % 6;
 
                 audioPlay(sound, 0);
             }
@@ -430,7 +454,7 @@ skibidi main {
             edgy (rl_is_key_pressed(inputDown()) == W) {
 
                 settingsSelected =
-                    (settingsSelected + 1) % 5;
+                    (settingsSelected + 1) % 6;
 
                 audioPlay(sound, 0);
             }
@@ -461,6 +485,13 @@ skibidi main {
                 edgy (settingsSelected == 3) {
 
                     audioResetVolumes(&sound);
+
+                    audioPlay(sound, 0);
+                }
+
+                edgy (settingsSelected == 5) {
+
+                    fullscreenMode = sigma_view_toggle();
 
                     audioPlay(sound, 0);
                 }
@@ -839,7 +870,7 @@ skibidi main {
             power.clash
         );
 
-        rl_begin_drawing();
+        viewStatus = sigma_view_begin();
 
         rl_clear_background(
             16, 14, 22, 255
@@ -875,6 +906,47 @@ skibidi main {
             );
 
             drawControlsButton(settingsSelected);
+
+            rl_draw_rectangle(
+                40, 600, 1200, 48,
+                16, 14, 22, 255
+            );
+
+            edgy (settingsSelected == 5) {
+
+                rl_draw_rectangle(
+                    290, 600, 700, 45,
+                    234, 199, 122, 255
+                );
+            }
+
+            rl_draw_rectangle(
+                292, 602, 696, 41,
+                50, 30, 43, 255
+            );
+
+            rl_draw_text(
+                "FULLSCREEN",
+                320, 612, 22,
+                234, 199, 122, 255
+            );
+
+            edgy (fullscreenMode == 1) {
+
+                rl_draw_text(
+                    "ON",
+                    850, 612, 22,
+                    100, 220, 150, 255
+                );
+
+            } amogus {
+
+                rl_draw_text(
+                    "OFF",
+                    850, 612, 22,
+                    180, 160, 190, 255
+                );
+            }
 
             edgy (sound.ready == 0) {
 
@@ -1009,7 +1081,13 @@ skibidi main {
             scene, result, fx.frame, mx, my
         );
 
-        rl_end_drawing();
+        rl_draw_text(
+            "F11 : Fullscreen",
+            200, 670, 16,
+            150, 140, 160, 255
+        );
+
+        viewStatus = sigma_view_end();
     }
 
     audioClose(sound);
@@ -1023,6 +1101,8 @@ skibidi main {
 
         rl_unload_texture(clashAtlas);
     }
+
+    viewStatus = sigma_view_close();
 
     rl_close_window();
 
