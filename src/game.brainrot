@@ -10,6 +10,7 @@
 #cooked "domain_ui.brainrot"
 #cooked "enemy_ui.brainrot"
 #cooked "audio.brainrot"
+#cooked "input.brainrot"
 
 skibidi main {
 
@@ -39,8 +40,14 @@ skibidi main {
     rizz result = 0;
     rizz lastAction = -1;
     rizz accepted = 0;
+
     rizz animationLimit = 48;
     rizz previousFrame = 0;
+
+    rizz shortcut = -1;
+    rizz capturedKey = -1;
+    rizz confirmAction = 0;
+    rizz activeScene = 0;
 
     gang Player player = createClassPlayer(0);
     gang Enemy enemy = createOhioGoblin();
@@ -48,9 +55,11 @@ skibidi main {
     gang BattleFx fx;
     gang DomainState power;
     gang AudioState sound;
+    gang InputState controls;
 
     resetDomain(&power);
     audioInit(&sound);
+    inputDefaults(&controls, 0);
 
     fx.frame = 0;
     fx.clock = 0;
@@ -69,23 +78,26 @@ skibidi main {
 
         fx.clock = (fx.clock + 1) % 1200;
 
-        edgy (scene == 0) {
+        activeScene = scene;
+        confirmAction = 0;
 
-            edgy (rl_is_key_pressed(265) == W) {
+        edgy (activeScene == 0) {
+
+            edgy (rl_is_key_pressed(inputUp()) == W) {
 
                 selected = (selected + 3) % 4;
 
                 audioPlay(sound, 0);
             }
 
-            edgy (rl_is_key_pressed(264) == W) {
+            edgy (rl_is_key_pressed(inputDown()) == W) {
 
                 selected = (selected + 1) % 4;
 
                 audioPlay(sound, 0);
             }
 
-            edgy (rl_is_key_pressed(257) == W) {
+            edgy (rl_is_key_pressed(inputConfirm()) == W) {
 
                 audioPlay(sound, 0);
 
@@ -108,360 +120,469 @@ skibidi main {
                     running = 0;
                 }
             }
+        }
 
-        } amogus {
+        edgy (activeScene == 1) {
 
-            edgy (scene == 1) {
+            edgy (rl_is_key_pressed(inputUp()) == W) {
 
-                edgy (rl_is_key_pressed(265) == W) {
+                classSelected =
+                    (classSelected + 4) % 5;
 
-                    classSelected =
-                        (classSelected + 4) % 5;
+                updateClassPlayer(
+                    &player, classSelected
+                );
 
-                    updateClassPlayer(
-                        &player, classSelected
+                audioPlay(sound, 0);
+            }
+
+            edgy (rl_is_key_pressed(inputDown()) == W) {
+
+                classSelected =
+                    (classSelected + 1) % 5;
+
+                updateClassPlayer(
+                    &player, classSelected
+                );
+
+                audioPlay(sound, 0);
+            }
+
+            edgy (rl_is_key_pressed(inputConfirm()) == W) {
+
+                updateClassPlayer(
+                    &player, classSelected
+                );
+
+                enemy.maxHp = 120;
+                enemy.maxAura = 650;
+
+                enemy.hp = enemy.maxHp;
+                enemy.aura = enemy.maxAura;
+
+                action = 0;
+                turn = 1;
+                result = 0;
+                lastAction = -1;
+
+                animationLimit = 48;
+
+                fx.frame = 0;
+                fx.dealt = 0;
+                fx.received = 0;
+                fx.gain = 0;
+                fx.reply = 0;
+
+                resetDomain(&power);
+                planEnemyMove(&power);
+
+                audioPlay(sound, 0);
+
+                scene = 4;
+            }
+
+            edgy (rl_is_key_pressed(inputBack()) == W) {
+
+                audioPlay(sound, 0);
+
+                scene = 0;
+            }
+        }
+
+        edgy (activeScene == 2) {
+
+            edgy (rl_is_key_pressed(inputBack()) == W) {
+
+                audioPlay(sound, 0);
+
+                scene = 0;
+            }
+        }
+
+        edgy (activeScene == 3) {
+
+            edgy (rl_is_key_pressed(inputUp()) == W) {
+
+                settingsSelected =
+                    (settingsSelected + 4) % 5;
+
+                audioPlay(sound, 0);
+            }
+
+            edgy (rl_is_key_pressed(inputDown()) == W) {
+
+                settingsSelected =
+                    (settingsSelected + 1) % 5;
+
+                audioPlay(sound, 0);
+            }
+
+            edgy (settingsSelected < 3) {
+
+                edgy (rl_is_key_pressed(inputLeft()) == W) {
+
+                    audioAdjust(
+                        &sound, settingsSelected, -10
                     );
 
                     audioPlay(sound, 0);
                 }
 
-                edgy (rl_is_key_pressed(264) == W) {
+                edgy (rl_is_key_pressed(inputRight()) == W) {
 
-                    classSelected =
-                        (classSelected + 1) % 5;
-
-                    updateClassPlayer(
-                        &player, classSelected
+                    audioAdjust(
+                        &sound, settingsSelected, 10
                     );
 
                     audioPlay(sound, 0);
                 }
+            }
 
-                edgy (rl_is_key_pressed(257) == W) {
+            edgy (rl_is_key_pressed(inputConfirm()) == W) {
 
-                    updateClassPlayer(
-                        &player, classSelected
-                    );
+                edgy (settingsSelected == 3) {
 
-                    enemy.maxHp = 120;
-                    enemy.maxAura = 650;
+                    audioResetVolumes(&sound);
 
-                    enemy.hp = enemy.maxHp;
-                    enemy.aura = enemy.maxAura;
+                    audioPlay(sound, 0);
+                }
 
-                    action = 0;
-                    turn = 1;
-                    result = 0;
-                    lastAction = -1;
+                edgy (settingsSelected == 4) {
 
-                    animationLimit = 48;
-
-                    fx.frame = 0;
-                    fx.dealt = 0;
-                    fx.received = 0;
-                    fx.gain = 0;
-                    fx.reply = 0;
-
-                    resetDomain(&power);
-                    planEnemyMove(&power);
+                    controls.selected = 0;
+                    controls.editing = -1;
 
                     audioPlay(sound, 0);
 
-                    scene = 4;
+                    scene = 5;
+                }
+            }
+
+            edgy (rl_is_key_pressed(inputBack()) == W) {
+
+                audioPlay(sound, 0);
+
+                scene = 0;
+            }
+        }
+
+        edgy (activeScene == 5) {
+
+            edgy (controls.editing >= 0) {
+
+                capturedKey = inputCaptureKey();
+
+                edgy (rl_is_key_pressed(inputBack()) == W) {
+
+                    controls.editing = -1;
+
+                    audioPlay(sound, 0);
+
+                } amogus {
+
+                    edgy (capturedKey >= 0) {
+
+                        inputRebind(
+                            &controls,
+                            controls.editing,
+                            capturedKey
+                        );
+
+                        audioPlay(sound, 0);
+                    }
                 }
 
             } amogus {
 
-                edgy (scene == 3) {
+                edgy (rl_is_key_pressed(inputUp()) == W) {
 
-                    edgy (rl_is_key_pressed(265) == W) {
+                    controls.selected =
+                        (controls.selected + 7) % 8;
 
-                        settingsSelected =
-                            (settingsSelected + 3) % 4;
+                    audioPlay(sound, 0);
+                }
 
-                        audioPlay(sound, 0);
-                    }
+                edgy (rl_is_key_pressed(inputDown()) == W) {
 
-                    edgy (rl_is_key_pressed(264) == W) {
+                    controls.selected =
+                        (controls.selected + 1) % 8;
 
-                        settingsSelected =
-                            (settingsSelected + 1) % 4;
+                    audioPlay(sound, 0);
+                }
 
-                        audioPlay(sound, 0);
-                    }
+                edgy (controls.selected == 0) {
 
-                    edgy (rl_is_key_pressed(263) == W) {
+                    edgy (
+                        rl_is_key_pressed(inputLeft()) == W ||
+                        rl_is_key_pressed(inputRight()) == W
+                    ) {
 
-                        audioAdjust(
-                            &sound, settingsSelected, -10
+                        inputDefaults(
+                            &controls,
+                            1 - controls.layout
                         );
-
-                        audioPlay(sound, 0);
-                    }
-
-                    edgy (rl_is_key_pressed(262) == W) {
-
-                        audioAdjust(
-                            &sound, settingsSelected, 10
-                        );
-
-                        audioPlay(sound, 0);
-                    }
-
-                    edgy (rl_is_key_pressed(257) == W &&
-                          settingsSelected == 3) {
-
-                        audioResetVolumes(&sound);
 
                         audioPlay(sound, 0);
                     }
                 }
 
-                edgy (scene == 4) {
+                edgy (rl_is_key_pressed(inputConfirm()) == W) {
 
-                    edgy (fx.frame > 0) {
+                    edgy (controls.selected >= 1 &&
+                          controls.selected <= 6) {
 
-                        animationLimit = 48;
+                        controls.editing =
+                            controls.selected - 1;
 
-                        previousFrame = fx.frame;
+                        audioPlay(sound, 0);
+                    }
 
-                        edgy (power.clash > 0) {
+                    edgy (controls.selected == 7) {
 
-                            animationLimit = 72;
+                        inputDefaults(
+                            &controls,
+                            controls.layout
+                        );
 
-                            edgy (fx.clock % 2 == 0) {
+                        audioPlay(sound, 0);
+                    }
+                }
 
-                                fx.frame =
-                                    fx.frame + 1;
-                            }
+                edgy (rl_is_key_pressed(inputBack()) == W) {
 
-                        } amogus {
+                    settingsSelected = 4;
 
-                            fx.frame = fx.frame + 1;
+                    audioPlay(sound, 0);
+
+                    scene = 3;
+                }
+            }
+        }
+
+        edgy (activeScene == 4) {
+
+            edgy (fx.frame > 0) {
+
+                animationLimit = 48;
+                previousFrame = fx.frame;
+
+                edgy (power.clash > 0) {
+
+                    animationLimit = 72;
+
+                    edgy (fx.clock % 2 == 0) {
+
+                        fx.frame = fx.frame + 1;
+                    }
+
+                } amogus {
+
+                    fx.frame = fx.frame + 1;
+                }
+
+                edgy (fx.frame != previousFrame) {
+
+                    edgy (power.clash > 0) {
+
+                        edgy (fx.frame == 33) {
+
+                            audioPlay(sound, 2);
                         }
 
-                        edgy (fx.frame != previousFrame) {
+                        edgy (fx.frame == 57) {
 
-                            edgy (power.clash > 0) {
-
-                                edgy (fx.frame == 33) {
-
-                                    audioPlay(sound, 2);
-                                }
-
-                                edgy (fx.frame == 57) {
-
-                                    audioPlay(sound, 5);
-                                }
-
-                            } amogus {
-
-                                edgy (fx.frame == 12) {
-
-                                    edgy (power.critical == 1) {
-
-                                        audioPlay(sound, 4);
-
-                                    } amogus {
-
-                                        edgy (lastAction == 0) {
-
-                                            audioPlay(sound, 1);
-                                        }
-
-                                        edgy (lastAction == 1) {
-
-                                            audioPlay(sound, 2);
-                                        }
-                                    }
-
-                                    edgy (fx.gain > 0) {
-
-                                        audioPlay(sound, 3);
-                                    }
-                                }
-
-                                edgy (fx.frame == 30) {
-
-                                    edgy (fx.reply == 1) {
-
-                                        audioPlay(sound, 1);
-                                    }
-
-                                    edgy (fx.reply == 2) {
-
-                                        edgy (power.enemyLastMove == 3) {
-
-                                            audioPlay(sound, 5);
-
-                                        } amogus {
-
-                                            audioPlay(sound, 2);
-                                        }
-                                    }
-
-                                    edgy (power.enemyCritical == 1) {
-
-                                        audioPlay(sound, 4);
-                                    }
-                                }
-                            }
-                        }
-
-                        edgy (fx.frame > animationLimit) {
-
-                            fx.frame = 0;
-
-                            edgy (result == 0) {
-
-                                turn = turn + 1;
-                            }
+                            audioPlay(sound, 5);
                         }
 
                     } amogus {
 
-                        edgy (result == 0) {
+                        edgy (fx.frame == 12) {
 
-                            edgy (rl_is_key_pressed(263) == W) {
+                            edgy (power.critical == 1) {
 
-                                action =
-                                    (action + 5) % 6;
+                                audioPlay(sound, 4);
 
-                                audioPlay(sound, 0);
+                            } amogus {
+
+                                edgy (lastAction == 0) {
+                                    audioPlay(sound, 1);
+                                }
+
+                                edgy (lastAction == 1) {
+                                    audioPlay(sound, 2);
+                                }
                             }
 
-                            edgy (rl_is_key_pressed(262) == W) {
+                            edgy (fx.gain > 0) {
 
-                                action =
-                                    (action + 1) % 6;
+                                audioPlay(sound, 3);
+                            }
+                        }
 
-                                audioPlay(sound, 0);
+                        edgy (fx.frame == 30) {
+
+                            edgy (fx.reply == 1) {
+
+                                audioPlay(sound, 1);
                             }
 
-                            edgy (rl_is_key_pressed(257) == W) {
+                            edgy (fx.reply == 2) {
 
-                                edgy (domainAvailable(
-                                    power, action
-                                ) == 1) {
+                                edgy (power.enemyLastMove == 3) {
 
-                                    fx.oldPlayerHp =
-                                        player.hp;
-
-                                    fx.oldPlayerAura =
-                                        player.aura;
-
-                                    fx.oldEnemyHp =
-                                        enemy.hp;
-
-                                    fx.oldEnemyAura =
-                                        enemy.aura;
-
-                                    fx.dealt = 0;
-                                    fx.received = 0;
-                                    fx.gain = 0;
-                                    fx.reply = 0;
-
-                                    accepted = resolveDomainTurn(
-                                        &player,
-                                        &enemy,
-                                        &power,
-                                        classSelected,
-                                        action,
-                                        turn
-                                    );
-
-                                    edgy (accepted == 1) {
-
-                                        lastAction =
-                                            power.visual;
-
-                                        fx.gain = power.gain;
-                                        fx.reply = power.reply;
-
-                                        edgy (lastAction == 0) {
-
-                                            fx.dealt =
-                                                fx.oldEnemyHp
-                                                - enemy.hp;
-                                        }
-
-                                        edgy (lastAction == 1) {
-
-                                            fx.dealt =
-                                                fx.oldEnemyAura
-                                                - enemy.aura;
-                                        }
-
-                                        edgy (fx.reply == 1) {
-
-                                            fx.received =
-                                                fx.oldPlayerHp
-                                                - player.hp;
-                                        }
-
-                                        edgy (fx.reply == 2) {
-
-                                            fx.received =
-                                                fx.oldPlayerAura
-                                                + fx.gain
-                                                - player.aura;
-                                        }
-
-                                        edgy (enemy.hp == 0 ||
-                                              enemy.aura == 0) {
-
-                                            result = 1;
-
-                                            player.xp =
-                                                player.xp
-                                                + enemy.xpReward;
-                                        }
-
-                                        edgy (player.hp == 0 ||
-                                              player.aura == 0) {
-
-                                            result = 2;
-                                        }
-
-                                        fx.frame = 1;
-
-                                        edgy (power.clash > 0) {
-
-                                            audioPlay(sound, 2);
-                                        }
-
-                                    }
+                                    audioPlay(sound, 5);
 
                                 } amogus {
 
-                                    audioPlay(sound, 0);
+                                    audioPlay(sound, 2);
+                                }
+                            }
+
+                            edgy (power.enemyCritical == 1) {
+
+                                audioPlay(sound, 4);
+                            }
+                        }
+                    }
+                }
+
+                edgy (fx.frame > animationLimit) {
+
+                    fx.frame = 0;
+
+                    edgy (result == 0) {
+
+                        turn = turn + 1;
+                    }
+                }
+
+            } amogus {
+
+                edgy (result == 0) {
+
+                    edgy (rl_is_key_pressed(inputLeft()) == W) {
+
+                        action = (action + 5) % 6;
+
+                        audioPlay(sound, 0);
+                    }
+
+                    edgy (rl_is_key_pressed(inputRight()) == W) {
+
+                        action = (action + 1) % 6;
+
+                        audioPlay(sound, 0);
+                    }
+
+                    shortcut = inputReadShortcut(controls);
+
+                    edgy (shortcut >= 0) {
+
+                        action = shortcut;
+
+                        confirmAction = 1;
+                    }
+
+                    edgy (rl_is_key_pressed(inputConfirm()) == W) {
+
+                        confirmAction = 1;
+                    }
+
+                    edgy (confirmAction == 1) {
+
+                        edgy (domainAvailable(
+                            power, action
+                        ) == 1) {
+
+                            fx.oldPlayerHp = player.hp;
+                            fx.oldPlayerAura = player.aura;
+
+                            fx.oldEnemyHp = enemy.hp;
+                            fx.oldEnemyAura = enemy.aura;
+
+                            fx.dealt = 0;
+                            fx.received = 0;
+                            fx.gain = 0;
+                            fx.reply = 0;
+
+                            accepted = resolveDomainTurn(
+                                &player,
+                                &enemy,
+                                &power,
+                                classSelected,
+                                action,
+                                turn
+                            );
+
+                            edgy (accepted == 1) {
+
+                                lastAction = power.visual;
+
+                                fx.gain = power.gain;
+                                fx.reply = power.reply;
+
+                                edgy (lastAction == 0) {
+
+                                    fx.dealt =
+                                        fx.oldEnemyHp
+                                        - enemy.hp;
+                                }
+
+                                edgy (lastAction == 1) {
+
+                                    fx.dealt =
+                                        fx.oldEnemyAura
+                                        - enemy.aura;
+                                }
+
+                                edgy (fx.reply == 1) {
+
+                                    fx.received =
+                                        fx.oldPlayerHp
+                                        - player.hp;
+                                }
+
+                                edgy (fx.reply == 2) {
+
+                                    fx.received =
+                                        fx.oldPlayerAura
+                                        + fx.gain
+                                        - player.aura;
+                                }
+
+                                edgy (enemy.hp == 0 ||
+                                      enemy.aura == 0) {
+
+                                    result = 1;
+
+                                    player.xp =
+                                        player.xp
+                                        + enemy.xpReward;
+                                }
+
+                                edgy (player.hp == 0 ||
+                                      player.aura == 0) {
+
+                                    result = 2;
+                                }
+
+                                fx.frame = 1;
+
+                                edgy (power.clash > 0) {
+
+                                    audioPlay(sound, 2);
                                 }
                             }
 
                         } amogus {
 
-                            edgy (rl_is_key_pressed(257) == W) {
-
-                                updateClassPlayer(
-                                    &player, classSelected
-                                );
-
-                                resetDomain(&power);
-
-                                audioPlay(sound, 0);
-
-                                scene = 0;
-                            }
+                            audioPlay(sound, 0);
                         }
                     }
-                }
-            }
 
-            edgy (rl_is_key_pressed(259) == W) {
+                } amogus {
 
-                edgy (scene == 4) {
-
-                    edgy (fx.frame == 0) {
+                    edgy (rl_is_key_pressed(inputConfirm()) == W) {
 
                         updateClassPlayer(
                             &player, classSelected
@@ -471,14 +592,23 @@ skibidi main {
 
                         audioPlay(sound, 0);
 
-                        scene = 1;
+                        scene = 0;
                     }
+                }
 
-                } amogus {
+                edgy (scene == 4 &&
+                      fx.frame == 0 &&
+                      rl_is_key_pressed(inputBack()) == W) {
+
+                    updateClassPlayer(
+                        &player, classSelected
+                    );
+
+                    resetDomain(&power);
 
                     audioPlay(sound, 0);
 
-                    scene = 0;
+                    scene = 1;
                 }
             }
         }
@@ -525,6 +655,27 @@ skibidi main {
             drawAudioSettings(
                 sound, settingsSelected
             );
+
+            drawControlsButton(settingsSelected);
+
+            edgy (sound.ready == 0) {
+
+                rl_draw_rectangle(
+                    420, 177, 440, 26,
+                    16, 14, 22, 255
+                );
+
+                rl_draw_text(
+                    "AUDIO DEVICE UNAVAILABLE",
+                    430, 180, 20,
+                    255, 95, 95, 255
+                );
+            }
+        }
+
+        edgy (scene == 5) {
+
+            drawInputSettings(controls);
         }
 
         edgy (scene == 4) {
@@ -557,6 +708,11 @@ skibidi main {
                 fx,
                 result
             );
+
+            edgy (result == 0 && fx.frame == 0) {
+
+                drawCombatShortcuts(controls);
+            }
         }
 
         rl_draw_line(
@@ -594,7 +750,7 @@ skibidi main {
             edgy (scene == 4 && result == 0) {
 
                 rl_draw_text(
-                    "LEFT / RIGHT : Choose   ENTER : Attack",
+                    "ARROWS / ENTER or use ability shortcuts",
                     380, 670, 18,
                     130, 120, 140, 255
                 );
