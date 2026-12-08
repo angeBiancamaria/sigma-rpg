@@ -1,0 +1,398 @@
+gang AudioState {
+
+    rizz ready;
+
+    rizz menuTrack;
+    rizz battleTrack;
+    rizz clashTrack;
+    rizz victoryTrack;
+    rizz defeatTrack;
+
+    rizz selectSound;
+    rizz physicalSound;
+    rizz auraSound;
+    rizz healSound;
+    rizz criticalSound;
+    rizz clashSound;
+
+    rizz currentTrack;
+
+    rizz masterVolume;
+    rizz musicVolume;
+    rizz sfxVolume;
+};
+
+skibidi audioResetVolumes(gang AudioState *sound) {
+
+    sound[0].masterVolume = 80;
+    sound[0].musicVolume = 60;
+    sound[0].sfxVolume = 80;
+}
+
+skibidi audioInit(gang AudioState *sound) {
+
+    sound[0].ready = 0;
+    sound[0].currentTrack = -1;
+
+    sound[0].menuTrack = -1;
+    sound[0].battleTrack = -1;
+    sound[0].clashTrack = -1;
+    sound[0].victoryTrack = -1;
+    sound[0].defeatTrack = -1;
+
+    sound[0].selectSound = -1;
+    sound[0].physicalSound = -1;
+    sound[0].auraSound = -1;
+    sound[0].healSound = -1;
+    sound[0].criticalSound = -1;
+    sound[0].clashSound = -1;
+
+    audioResetVolumes(sound);
+
+    rl_init_audio_device();
+
+    edgy (rl_is_audio_device_ready() == W) {
+
+        sound[0].ready = 1;
+
+        sound[0].menuTrack =
+            rl_load_music("assets/audio/music/menu.wav");
+
+        sound[0].battleTrack =
+            rl_load_music("assets/audio/music/battle.wav");
+
+        sound[0].clashTrack =
+            rl_load_music("assets/audio/music/clash.wav");
+
+        sound[0].victoryTrack =
+            rl_load_music("assets/audio/music/victory.wav");
+
+        sound[0].defeatTrack =
+            rl_load_music("assets/audio/music/defeat.wav");
+
+        sound[0].selectSound =
+            rl_load_sound("assets/audio/sfx/select.wav");
+
+        sound[0].physicalSound =
+            rl_load_sound("assets/audio/sfx/physical.wav");
+
+        sound[0].auraSound =
+            rl_load_sound("assets/audio/sfx/aura.wav");
+
+        sound[0].healSound =
+            rl_load_sound("assets/audio/sfx/heal.wav");
+
+        sound[0].criticalSound =
+            rl_load_sound("assets/audio/sfx/critical.wav");
+
+        sound[0].clashSound =
+            rl_load_sound("assets/audio/sfx/clash.wav");
+
+        edgy (sound[0].victoryTrack >= 0) {
+
+            rl_set_music_looping(
+                sound[0].victoryTrack, L
+            );
+        }
+
+        edgy (sound[0].defeatTrack >= 0) {
+
+            rl_set_music_looping(
+                sound[0].defeatTrack, L
+            );
+        }
+    }
+}
+
+rizz audioClamp(rizz value) {
+
+    edgy (value < 0) {
+        bussin 0;
+    }
+
+    edgy (value > 100) {
+        bussin 100;
+    }
+
+    bussin value;
+}
+
+skibidi audioAdjust(gang AudioState *sound,
+                     rizz selected, rizz amount) {
+
+    edgy (selected == 0) {
+
+        sound[0].masterVolume = audioClamp(
+            sound[0].masterVolume + amount
+        );
+    }
+
+    edgy (selected == 1) {
+
+        sound[0].musicVolume = audioClamp(
+            sound[0].musicVolume + amount
+        );
+    }
+
+    edgy (selected == 2) {
+
+        sound[0].sfxVolume = audioClamp(
+            sound[0].sfxVolume + amount
+        );
+    }
+}
+
+skibidi audioPlay(gang AudioState sound, rizz id) {
+
+    rizz handle = -1;
+
+    chad volume =
+        sound.masterVolume * sound.sfxVolume / 10000.0;
+
+    edgy (sound.ready == 1) {
+
+        edgy (id == 0) {
+            handle = sound.selectSound;
+        }
+
+        edgy (id == 1) {
+            handle = sound.physicalSound;
+        }
+
+        edgy (id == 2) {
+            handle = sound.auraSound;
+        }
+
+        edgy (id == 3) {
+            handle = sound.healSound;
+        }
+
+        edgy (id == 4) {
+            handle = sound.criticalSound;
+        }
+
+        edgy (id == 5) {
+            handle = sound.clashSound;
+        }
+
+        edgy (handle >= 0) {
+
+            rl_set_sound_volume(handle, volume);
+            rl_play_sound(handle);
+        }
+    }
+}
+
+skibidi audioUpdate(gang AudioState *sound,
+                     rizz scene,
+                     rizz result,
+                     rizz frame,
+                     rizz clash) {
+
+    rizz wanted = -1;
+
+    chad volume =
+        sound[0].masterVolume
+        * sound[0].musicVolume / 10000.0;
+
+    edgy (sound[0].ready == 1) {
+
+        wanted = sound[0].menuTrack;
+
+        edgy (scene == 4) {
+
+            wanted = sound[0].battleTrack;
+
+            edgy (clash > 0 && frame > 0) {
+
+                wanted = sound[0].clashTrack;
+            }
+
+            edgy (frame == 0 && result == 1) {
+
+                wanted = sound[0].victoryTrack;
+            }
+
+            edgy (frame == 0 && result == 2) {
+
+                wanted = sound[0].defeatTrack;
+            }
+        }
+
+        edgy (wanted != sound[0].currentTrack) {
+
+            edgy (sound[0].currentTrack >= 0) {
+
+                rl_stop_music(
+                    sound[0].currentTrack
+                );
+            }
+
+            sound[0].currentTrack = wanted;
+
+            edgy (wanted >= 0) {
+
+                rl_set_music_volume(wanted, volume);
+
+                rl_play_music(wanted);
+            }
+        }
+
+        edgy (sound[0].currentTrack >= 0) {
+
+            rl_set_music_volume(
+                sound[0].currentTrack, volume
+            );
+
+            rl_update_music(
+                sound[0].currentTrack
+            );
+        }
+    }
+}
+
+skibidi audioClose(gang AudioState sound) {
+
+    edgy (sound.ready == 1) {
+
+        edgy (sound.currentTrack >= 0) {
+
+            rl_stop_music(sound.currentTrack);
+        }
+
+        rl_close_audio_device();
+    }
+}
+
+skibidi drawVolumeSetting(rizz id,
+                          rizz value,
+                          rizz selected,
+                          rizz y) {
+
+    edgy (id == selected) {
+
+        rl_draw_rectangle(
+            290, y - 10, 700, 70,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        292, y - 8, 696, 66,
+        33, 27, 37, 255
+    );
+
+    edgy (id == 0) {
+
+        rl_draw_text(
+            "MASTER VOLUME",
+            320, y + 10, 24,
+            234, 199, 122, 255
+        );
+    }
+
+    edgy (id == 1) {
+
+        rl_draw_text(
+            "MUSIC VOLUME",
+            320, y + 10, 24,
+            172, 131, 233, 255
+        );
+    }
+
+    edgy (id == 2) {
+
+        rl_draw_text(
+            "SFX VOLUME",
+            320, y + 10, 24,
+            126, 208, 164, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        630, y + 13, 250, 18,
+        65, 52, 73, 255
+    );
+
+    edgy (value > 0) {
+
+        rl_draw_rectangle(
+            630, y + 13,
+            250 * value / 100, 18,
+            172, 131, 233, 255
+        );
+    }
+
+    rl_draw_text_int(
+        "", value, 0,
+        905, y + 10, 24,
+        234, 199, 122, 255
+    );
+
+    rl_draw_text(
+        "%", 955, y + 10, 24,
+        234, 199, 122, 255
+    );
+}
+
+skibidi drawAudioSettings(gang AudioState sound,
+                           rizz selected) {
+
+    rl_draw_text(
+        "QUALITY OF RIZZ",
+        375, 70, 52,
+        234, 199, 122, 255
+    );
+
+    rl_draw_text(
+        "AUDIO SETTINGS",
+        500, 140, 30,
+        180, 150, 210, 255
+    );
+
+    drawVolumeSetting(
+        0, sound.masterVolume, selected, 225
+    );
+
+    drawVolumeSetting(
+        1, sound.musicVolume, selected, 310
+    );
+
+    drawVolumeSetting(
+        2, sound.sfxVolume, selected, 395
+    );
+
+    edgy (selected == 3) {
+
+        rl_draw_rectangle(
+            290, 480, 700, 65,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        292, 482, 696, 61,
+        50, 30, 43, 255
+    );
+
+    rl_draw_text(
+        "RESET AUDIO SETTINGS",
+        468, 499, 24,
+        234, 199, 122, 255
+    );
+
+    edgy (sound.ready == 0) {
+
+        rl_draw_text(
+            "AUDIO DEVICE UNAVAILABLE",
+            430, 565, 22,
+            255, 95, 95, 255
+        );
+    }
+
+    rl_draw_text(
+        "UP / DOWN : Select     LEFT / RIGHT : Adjust",
+        385, 610, 20,
+        150, 140, 160, 255
+    );
+}

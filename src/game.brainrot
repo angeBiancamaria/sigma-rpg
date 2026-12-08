@@ -9,6 +9,7 @@
 #cooked "domain.brainrot"
 #cooked "domain_ui.brainrot"
 #cooked "enemy_ui.brainrot"
+#cooked "audio.brainrot"
 
 skibidi main {
 
@@ -29,6 +30,7 @@ skibidi main {
 
     rizz selected = 0;
     rizz classSelected = 0;
+    rizz settingsSelected = 0;
     rizz scene = 0;
     rizz running = 1;
 
@@ -38,14 +40,17 @@ skibidi main {
     rizz lastAction = -1;
     rizz accepted = 0;
     rizz animationLimit = 48;
+    rizz previousFrame = 0;
 
     gang Player player = createClassPlayer(0);
     gang Enemy enemy = createOhioGoblin();
 
     gang BattleFx fx;
     gang DomainState power;
+    gang AudioState sound;
 
     resetDomain(&power);
+    audioInit(&sound);
 
     fx.frame = 0;
     fx.clock = 0;
@@ -69,14 +74,20 @@ skibidi main {
             edgy (rl_is_key_pressed(265) == W) {
 
                 selected = (selected + 3) % 4;
+
+                audioPlay(sound, 0);
             }
 
             edgy (rl_is_key_pressed(264) == W) {
 
                 selected = (selected + 1) % 4;
+
+                audioPlay(sound, 0);
             }
 
             edgy (rl_is_key_pressed(257) == W) {
+
+                audioPlay(sound, 0);
 
                 edgy (selected == 0) {
                     scene = 1;
@@ -87,6 +98,9 @@ skibidi main {
                 }
 
                 edgy (selected == 2) {
+
+                    settingsSelected = 0;
+
                     scene = 3;
                 }
 
@@ -107,6 +121,8 @@ skibidi main {
                     updateClassPlayer(
                         &player, classSelected
                     );
+
+                    audioPlay(sound, 0);
                 }
 
                 edgy (rl_is_key_pressed(264) == W) {
@@ -117,6 +133,8 @@ skibidi main {
                     updateClassPlayer(
                         &player, classSelected
                     );
+
+                    audioPlay(sound, 0);
                 }
 
                 edgy (rl_is_key_pressed(257) == W) {
@@ -145,19 +163,67 @@ skibidi main {
                     fx.reply = 0;
 
                     resetDomain(&power);
-
                     planEnemyMove(&power);
+
+                    audioPlay(sound, 0);
 
                     scene = 4;
                 }
 
             } amogus {
 
+                edgy (scene == 3) {
+
+                    edgy (rl_is_key_pressed(265) == W) {
+
+                        settingsSelected =
+                            (settingsSelected + 3) % 4;
+
+                        audioPlay(sound, 0);
+                    }
+
+                    edgy (rl_is_key_pressed(264) == W) {
+
+                        settingsSelected =
+                            (settingsSelected + 1) % 4;
+
+                        audioPlay(sound, 0);
+                    }
+
+                    edgy (rl_is_key_pressed(263) == W) {
+
+                        audioAdjust(
+                            &sound, settingsSelected, -10
+                        );
+
+                        audioPlay(sound, 0);
+                    }
+
+                    edgy (rl_is_key_pressed(262) == W) {
+
+                        audioAdjust(
+                            &sound, settingsSelected, 10
+                        );
+
+                        audioPlay(sound, 0);
+                    }
+
+                    edgy (rl_is_key_pressed(257) == W &&
+                          settingsSelected == 3) {
+
+                        audioResetVolumes(&sound);
+
+                        audioPlay(sound, 0);
+                    }
+                }
+
                 edgy (scene == 4) {
 
                     edgy (fx.frame > 0) {
 
                         animationLimit = 48;
+
+                        previousFrame = fx.frame;
 
                         edgy (power.clash > 0) {
 
@@ -172,6 +238,74 @@ skibidi main {
                         } amogus {
 
                             fx.frame = fx.frame + 1;
+                        }
+
+                        edgy (fx.frame != previousFrame) {
+
+                            edgy (power.clash > 0) {
+
+                                edgy (fx.frame == 33) {
+
+                                    audioPlay(sound, 2);
+                                }
+
+                                edgy (fx.frame == 57) {
+
+                                    audioPlay(sound, 5);
+                                }
+
+                            } amogus {
+
+                                edgy (fx.frame == 12) {
+
+                                    edgy (power.critical == 1) {
+
+                                        audioPlay(sound, 4);
+
+                                    } amogus {
+
+                                        edgy (lastAction == 0) {
+
+                                            audioPlay(sound, 1);
+                                        }
+
+                                        edgy (lastAction == 1) {
+
+                                            audioPlay(sound, 2);
+                                        }
+                                    }
+
+                                    edgy (fx.gain > 0) {
+
+                                        audioPlay(sound, 3);
+                                    }
+                                }
+
+                                edgy (fx.frame == 30) {
+
+                                    edgy (fx.reply == 1) {
+
+                                        audioPlay(sound, 1);
+                                    }
+
+                                    edgy (fx.reply == 2) {
+
+                                        edgy (power.enemyLastMove == 3) {
+
+                                            audioPlay(sound, 5);
+
+                                        } amogus {
+
+                                            audioPlay(sound, 2);
+                                        }
+                                    }
+
+                                    edgy (power.enemyCritical == 1) {
+
+                                        audioPlay(sound, 4);
+                                    }
+                                }
+                            }
                         }
 
                         edgy (fx.frame > animationLimit) {
@@ -192,12 +326,16 @@ skibidi main {
 
                                 action =
                                     (action + 5) % 6;
+
+                                audioPlay(sound, 0);
                             }
 
                             edgy (rl_is_key_pressed(262) == W) {
 
                                 action =
                                     (action + 1) % 6;
+
+                                audioPlay(sound, 0);
                             }
 
                             edgy (rl_is_key_pressed(257) == W) {
@@ -286,7 +424,17 @@ skibidi main {
                                         }
 
                                         fx.frame = 1;
+
+                                        edgy (power.clash > 0) {
+
+                                            audioPlay(sound, 2);
+                                        }
+
                                     }
+
+                                } amogus {
+
+                                    audioPlay(sound, 0);
                                 }
                             }
 
@@ -299,6 +447,8 @@ skibidi main {
                                 );
 
                                 resetDomain(&power);
+
+                                audioPlay(sound, 0);
 
                                 scene = 0;
                             }
@@ -319,15 +469,27 @@ skibidi main {
 
                         resetDomain(&power);
 
+                        audioPlay(sound, 0);
+
                         scene = 1;
                     }
 
                 } amogus {
 
+                    audioPlay(sound, 0);
+
                     scene = 0;
                 }
             }
         }
+
+        audioUpdate(
+            &sound,
+            scene,
+            result,
+            fx.frame,
+            power.clash
+        );
 
         rl_begin_drawing();
 
@@ -360,16 +522,8 @@ skibidi main {
 
         edgy (scene == 3) {
 
-            rl_draw_text(
-                "SETTINGS",
-                500, 220, 48,
-                234, 199, 122, 255
-            );
-
-            rl_draw_text(
-                "Coming soon...",
-                530, 320, 28,
-                220, 220, 220, 255
+            drawAudioSettings(
+                sound, settingsSelected
             );
         }
 
@@ -448,7 +602,7 @@ skibidi main {
             } amogus {
 
                 rl_draw_text(
-                    "Powered by BrainrotLang & Raylib",
+                    "QUALITY OF RIZZ - v0.7.0-dev",
                     450, 670, 18,
                     130, 120, 140, 255
                 );
@@ -477,6 +631,8 @@ skibidi main {
 
         rl_end_drawing();
     }
+
+    audioClose(sound);
 
     edgy (atlas >= 0) {
 
