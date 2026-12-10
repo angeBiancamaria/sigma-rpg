@@ -66,6 +66,26 @@ skibidi main {
     audioInit(&sound);
     inputDefaults(&controls, 0);
 
+    rizz settingsStatus = sigma_settings_load();
+
+    sound.masterVolume = sigma_settings_get(0);
+    sound.musicVolume = sigma_settings_get(1);
+    sound.sfxVolume = sigma_settings_get(2);
+
+    controls.layout = sigma_settings_get(3);
+
+    controls.attack0 = sigma_settings_get(4);
+    controls.attack1 = sigma_settings_get(5);
+    controls.attack2 = sigma_settings_get(6);
+    controls.attack3 = sigma_settings_get(7);
+    controls.attack4 = sigma_settings_get(8);
+    controls.attack5 = sigma_settings_get(9);
+
+    edgy (sigma_settings_get(10) == 1) {
+
+        fullscreenMode = sigma_view_toggle();
+    }
+
     fx.frame = 0;
     fx.clock = 0;
     fx.dealt = 0;
@@ -862,6 +882,56 @@ skibidi main {
             }
         }
 
+        edgy (activeScene == 3 ||
+              activeScene == 5) {
+
+            settingsStatus = sigma_settings_set(
+                0, sound.masterVolume
+            );
+
+            settingsStatus = sigma_settings_set(
+                1, sound.musicVolume
+            );
+
+            settingsStatus = sigma_settings_set(
+                2, sound.sfxVolume
+            );
+
+            settingsStatus = sigma_settings_set(
+                3, controls.layout
+            );
+
+            settingsStatus = sigma_settings_set(
+                4, controls.attack0
+            );
+
+            settingsStatus = sigma_settings_set(
+                5, controls.attack1
+            );
+
+            settingsStatus = sigma_settings_set(
+                6, controls.attack2
+            );
+
+            settingsStatus = sigma_settings_set(
+                7, controls.attack3
+            );
+
+            settingsStatus = sigma_settings_set(
+                8, controls.attack4
+            );
+
+            settingsStatus = sigma_settings_set(
+                9, controls.attack5
+            );
+        }
+
+        settingsStatus = sigma_settings_set(
+            10, fullscreenMode
+        );
+
+        settingsStatus = sigma_settings_tick();
+
         audioUpdate(
             &sound,
             scene,
@@ -1089,6 +1159,8 @@ skibidi main {
 
         viewStatus = sigma_view_end();
     }
+
+    settingsStatus = sigma_settings_flush();
 
     audioClose(sound);
 

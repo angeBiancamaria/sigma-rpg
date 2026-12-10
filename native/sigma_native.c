@@ -240,3 +240,5 @@ STDROT_EXPORT_SIG(
     view_close,
     RET_INT,
     NULL, 0, 0, false);
+
+#include "sigma_settings.h"
