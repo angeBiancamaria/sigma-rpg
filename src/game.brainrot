@@ -1118,7 +1118,7 @@ skibidi main {
             } amogus {
 
                 rl_draw_text(
-                    "QUALITY OF RIZZ - v0.7.0-dev",
+                    "QUALITY OF RIZZ - v0.7.0",
                     450, 670, 18,
                     130, 120, 140, 255
                 );

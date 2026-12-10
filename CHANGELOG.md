@@ -3,19 +3,26 @@
 
 All notable changes to Sigma RPG will be documented here.
 
-## [Unreleased] - Quality of Rizz
+## v0.7.0 — Quality of Rizz
 
-### Planned
+### Added
+- Dynamic soundtrack and combat sound effects.
+- Master, music and SFX volume controls.
+- Customizable ability shortcuts.
+- AZERTY and QWERTY keyboard presets.
+- Sigma Native extension written in C.
+- Mouse navigation and clickable combat abilities.
+- Interactive settings and volume sliders.
+- Fullscreen mode with adaptive rendering.
+- Persistent player preferences.
 
-- Mouse support
-- Customizable key bindings
-- AZERTY and QWERTY presets
-- Background music
-- Combat sound effects
-- Domain Clash soundtrack
-- Audio settings
-- Fullscreen mode
-- Persistent settings
+### Fixed
+- Duplicate key bindings.
+- Mouse input integration.
+- Incorrect version label positioning.
+
+### Known issues
+- Window decorations may not restore correctly after exiting fullscreen under WSLg/X11.
 
 ## [0.6.0] - Enemy Awakening
 
