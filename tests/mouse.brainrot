@@ -1,0 +1,104 @@
+#cooked <raylib>
+#cooked <sigma_native>
+
+skibidi main {
+
+    rl_init_window(
+        800, 450,
+        "Sigma Native - Mouse Test"
+    );
+
+    rl_set_target_fps(60);
+
+    rizz mx = 0;
+    rizz my = 0;
+    rizz hover = 0;
+    rizz clicks = 0;
+
+    goon (rl_window_should_close() == L) {
+
+        mx = sigma_mouse_x();
+        my = sigma_mouse_y();
+
+        hover = 0;
+
+        edgy (mx >= 250 && mx <= 550 &&
+              my >= 170 && my <= 250) {
+
+            hover = 1;
+
+            edgy (sigma_mouse_pressed(0) == W) {
+
+                clicks = clicks + 1;
+            }
+        }
+
+        rl_begin_drawing();
+
+        rl_clear_background(
+            16, 14, 22, 255
+        );
+
+        rl_draw_text(
+            "CLICK TO RIZZ",
+            225, 40, 42,
+            234, 199, 122, 255
+        );
+
+        edgy (hover == 1) {
+
+            rl_draw_rectangle(
+                248, 168, 304, 84,
+                234, 199, 122, 255
+            );
+        }
+
+        rl_draw_rectangle(
+            250, 170, 300, 80,
+            65, 35, 85, 255
+        );
+
+        edgy (hover == 1) {
+
+            rl_draw_rectangle(
+                250, 170, 300, 80,
+                130, 55, 110, 255
+            );
+        }
+
+        rl_draw_text(
+            "FARM AURA",
+            307, 195, 32,
+            255, 230, 180, 255
+        );
+
+        rl_draw_text_int(
+            "Aura: ", clicks * 100, 0,
+            300, 285, 32,
+            126, 208, 164, 255
+        );
+
+        rl_draw_text_int(
+            "Mouse X: ", mx, 0,
+            30, 390, 20,
+            180, 170, 190, 255
+        );
+
+        rl_draw_text_int(
+            "Mouse Y: ", my, 0,
+            30, 415, 20,
+            180, 170, 190, 255
+        );
+
+        rl_draw_circle(
+            mx, my, 5.0,
+            234, 199, 122, 255
+        );
+
+        rl_end_drawing();
+    }
+
+    rl_close_window();
+
+    bussin 0;
+}

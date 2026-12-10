@@ -22,3 +22,4 @@ saves/
 # OS
 .DS_Store
 Thumbs.db
+settings.json.tmp

@@ -1,0 +1,628 @@
+gang InputState {
+    rizz layout;
+    rizz attack0;
+    rizz attack1;
+    rizz attack2;
+    rizz attack3;
+    rizz attack4;
+    rizz attack5;
+    rizz selected;
+    rizz editing;
+};
+
+rizz inputUp() {
+    bussin 265;
+}
+
+rizz inputDown() {
+    bussin 264;
+}
+
+rizz inputLeft() {
+    bussin 263;
+}
+
+rizz inputRight() {
+    bussin 262;
+}
+
+rizz inputConfirm() {
+    bussin 257;
+}
+
+rizz inputBack() {
+    bussin 259;
+}
+
+skibidi inputDefaults(gang InputState *controls,
+                      rizz layout) {
+
+    controls[0].layout = layout;
+
+    controls[0].attack0 = 81;
+    controls[0].attack1 = 87;
+    controls[0].attack2 = 69;
+    controls[0].attack3 = 82;
+    controls[0].attack4 = 84;
+    controls[0].attack5 = 89;
+
+    controls[0].selected = 0;
+    controls[0].editing = -1;
+}
+
+rizz inputGetKey(gang InputState controls,
+                  rizz action) {
+
+    edgy (action == 0) {
+        bussin controls.attack0;
+    }
+
+    edgy (action == 1) {
+        bussin controls.attack1;
+    }
+
+    edgy (action == 2) {
+        bussin controls.attack2;
+    }
+
+    edgy (action == 3) {
+        bussin controls.attack3;
+    }
+
+    edgy (action == 4) {
+        bussin controls.attack4;
+    }
+
+    edgy (action == 5) {
+        bussin controls.attack5;
+    }
+
+    bussin 0;
+}
+
+skibidi inputSetKey(gang InputState *controls,
+                     rizz action, rizz key) {
+
+    edgy (action == 0) {
+        controls[0].attack0 = key;
+    }
+
+    edgy (action == 1) {
+        controls[0].attack1 = key;
+    }
+
+    edgy (action == 2) {
+        controls[0].attack2 = key;
+    }
+
+    edgy (action == 3) {
+        controls[0].attack3 = key;
+    }
+
+    edgy (action == 4) {
+        controls[0].attack4 = key;
+    }
+
+    edgy (action == 5) {
+        controls[0].attack5 = key;
+    }
+}
+
+skibidi inputRebind(gang InputState *controls,
+                     rizz action, rizz key) {
+
+    rizz oldKey = 0;
+    rizz newKey = key + 0;
+    rizz target = action + 0;
+
+    edgy (target == 0) {
+        oldKey = controls[0].attack0 + 0;
+    }
+
+    edgy (target == 1) {
+        oldKey = controls[0].attack1 + 0;
+    }
+
+    edgy (target == 2) {
+        oldKey = controls[0].attack2 + 0;
+    }
+
+    edgy (target == 3) {
+        oldKey = controls[0].attack3 + 0;
+    }
+
+    edgy (target == 4) {
+        oldKey = controls[0].attack4 + 0;
+    }
+
+    edgy (target == 5) {
+        oldKey = controls[0].attack5 + 0;
+    }
+
+    edgy (target != 0 &&
+          controls[0].attack0 == newKey) {
+
+        controls[0].attack0 = oldKey;
+    }
+
+    edgy (target != 1 &&
+          controls[0].attack1 == newKey) {
+
+        controls[0].attack1 = oldKey;
+    }
+
+    edgy (target != 2 &&
+          controls[0].attack2 == newKey) {
+
+        controls[0].attack2 = oldKey;
+    }
+
+    edgy (target != 3 &&
+          controls[0].attack3 == newKey) {
+
+        controls[0].attack3 = oldKey;
+    }
+
+    edgy (target != 4 &&
+          controls[0].attack4 == newKey) {
+
+        controls[0].attack4 = oldKey;
+    }
+
+    edgy (target != 5 &&
+          controls[0].attack5 == newKey) {
+
+        controls[0].attack5 = oldKey;
+    }
+
+    edgy (target == 0) {
+        controls[0].attack0 = newKey;
+    }
+
+    edgy (target == 1) {
+        controls[0].attack1 = newKey;
+    }
+
+    edgy (target == 2) {
+        controls[0].attack2 = newKey;
+    }
+
+    edgy (target == 3) {
+        controls[0].attack3 = newKey;
+    }
+
+    edgy (target == 4) {
+        controls[0].attack4 = newKey;
+    }
+
+    edgy (target == 5) {
+        controls[0].attack5 = newKey;
+    }
+
+    controls[0].editing = -1;
+}
+
+rizz inputCaptureKey() {
+
+    rizz key = 65;
+
+    goon (key <= 90) {
+
+        edgy (rl_is_key_pressed(key) == W) {
+            bussin key;
+        }
+
+        key = key + 1;
+    }
+
+    key = 48;
+
+    goon (key <= 57) {
+
+        edgy (rl_is_key_pressed(key) == W) {
+            bussin key;
+        }
+
+        key = key + 1;
+    }
+
+    edgy (rl_is_key_pressed(32) == W) {
+        bussin 32;
+    }
+
+    edgy (rl_is_key_pressed(44) == W) {
+        bussin 44;
+    }
+
+    edgy (rl_is_key_pressed(59) == W) {
+        bussin 59;
+    }
+
+    bussin -1;
+}
+
+rizz inputReadShortcut(gang InputState controls) {
+
+    rizz i = 0;
+    rizz key = 0;
+
+    goon (i < 6) {
+
+        key = inputGetKey(controls, i);
+
+        edgy (rl_is_key_pressed(key) == W) {
+            bussin i;
+        }
+
+        i = i + 1;
+    }
+
+    bussin -1;
+}
+
+skibidi drawInputKey(rizz key, rizz layout,
+                      rizz x, rizz y, rizz size) {
+
+    rizz label = key;
+
+    edgy (layout == 0) {
+
+        edgy (key == 81) {
+            label = 65;
+        }
+
+        edgy (key == 65) {
+            label = 81;
+        }
+
+        edgy (key == 87) {
+            label = 90;
+        }
+
+        edgy (key == 90) {
+            label = 87;
+        }
+
+        edgy (key == 59) {
+            label = 77;
+        }
+
+        edgy (key == 77) {
+            label = 44;
+        }
+
+        edgy (key == 44) {
+            label = 59;
+        }
+    }
+
+    edgy (label == 65) {
+        rl_draw_text("A", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 66) {
+        rl_draw_text("B", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 67) {
+        rl_draw_text("C", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 68) {
+        rl_draw_text("D", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 69) {
+        rl_draw_text("E", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 70) {
+        rl_draw_text("F", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 71) {
+        rl_draw_text("G", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 72) {
+        rl_draw_text("H", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 73) {
+        rl_draw_text("I", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 74) {
+        rl_draw_text("J", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 75) {
+        rl_draw_text("K", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 76) {
+        rl_draw_text("L", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 77) {
+        rl_draw_text("M", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 78) {
+        rl_draw_text("N", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 79) {
+        rl_draw_text("O", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 80) {
+        rl_draw_text("P", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 81) {
+        rl_draw_text("Q", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 82) {
+        rl_draw_text("R", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 83) {
+        rl_draw_text("S", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 84) {
+        rl_draw_text("T", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 85) {
+        rl_draw_text("U", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 86) {
+        rl_draw_text("V", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 87) {
+        rl_draw_text("W", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 88) {
+        rl_draw_text("X", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 89) {
+        rl_draw_text("Y", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 90) {
+        rl_draw_text("Z", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label >= 48 && label <= 57) {
+
+        rl_draw_text_int(
+            "", label - 48, 0,
+            x, y, size,
+            234, 199, 122, 255
+        );
+    }
+
+    edgy (label == 32) {
+        rl_draw_text("SPACE", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 44) {
+        rl_draw_text(",", x, y, size, 234, 199, 122, 255);
+    }
+
+    edgy (label == 59) {
+        rl_draw_text(";", x, y, size, 234, 199, 122, 255);
+    }
+}
+
+skibidi drawInputActionName(rizz action,
+                             rizz x, rizz y,
+                             rizz size) {
+
+    edgy (action == 4) {
+
+        rl_draw_text(
+            "CLASS SKILL", x, y, size,
+            190, 160, 230, 255
+        );
+
+    } amogus {
+
+        drawDomainMoveName(
+            0, action, x, y, size
+        );
+    }
+}
+
+skibidi drawControlsButton(rizz selected) {
+
+    edgy (selected == 4) {
+
+        rl_draw_rectangle(
+            290, 550, 700, 48,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        292, 552, 696, 44,
+        50, 30, 43, 255
+    );
+
+    rl_draw_text(
+        "CONTROL SETTINGS >",
+        487, 562, 24,
+        234, 199, 122, 255
+    );
+}
+
+skibidi drawInputSettings(gang InputState controls) {
+
+    rizz i = 0;
+    rizz y = 0;
+    rizz key = 0;
+
+    rl_draw_text(
+        "QUALITY OF RIZZ",
+        375, 35, 52,
+        234, 199, 122, 255
+    );
+
+    rl_draw_text(
+        "CONTROL SETTINGS",
+        465, 95, 30,
+        180, 150, 210, 255
+    );
+
+    edgy (controls.selected == 0) {
+
+        rl_draw_rectangle(
+            290, 138, 700, 48,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        292, 140, 696, 44,
+        33, 27, 37, 255
+    );
+
+    rl_draw_text(
+        "KEYBOARD LAYOUT",
+        320, 150, 22,
+        180, 150, 210, 255
+    );
+
+    edgy (controls.layout == 0) {
+
+        rl_draw_text(
+            "< AZERTY >",
+            790, 150, 22,
+            234, 199, 122, 255
+        );
+
+    } amogus {
+
+        rl_draw_text(
+            "< QWERTY >",
+            790, 150, 22,
+            234, 199, 122, 255
+        );
+    }
+
+    goon (i < 6) {
+
+        y = 198 + i * 55;
+
+        edgy (controls.selected == i + 1) {
+
+            rl_draw_rectangle(
+                290, y, 700, 48,
+                234, 199, 122, 255
+            );
+        }
+
+        rl_draw_rectangle(
+            292, y + 2, 696, 44,
+            33, 27, 37, 255
+        );
+
+        drawInputActionName(
+            i, 320, y + 12, 22
+        );
+
+        rl_draw_rectangle(
+            790, y + 6, 175, 36,
+            60, 45, 70, 255
+        );
+
+        edgy (controls.editing == i) {
+
+            rl_draw_text(
+                "PRESS KEY...",
+                800, y + 14, 20,
+                255, 215, 100, 255
+            );
+
+        } amogus {
+
+            key = inputGetKey(controls, i);
+
+            drawInputKey(
+                key, controls.layout,
+                810, y + 12, 24
+            );
+        }
+
+        i = i + 1;
+    }
+
+    edgy (controls.selected == 7) {
+
+        rl_draw_rectangle(
+            290, 535, 700, 48,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        292, 537, 696, 44,
+        50, 30, 43, 255
+    );
+
+    rl_draw_text(
+        "RESET KEY BINDINGS",
+        485, 547, 24,
+        234, 199, 122, 255
+    );
+
+    edgy (controls.editing >= 0) {
+
+        rl_draw_text(
+            "Press a letter, number or SPACE. BACKSPACE : Cancel",
+            325, 605, 18,
+            255, 215, 100, 255
+        );
+
+    } amogus {
+
+        rl_draw_text(
+            "UP / DOWN : Select    ENTER : Edit    LEFT / RIGHT : Layout",
+            305, 605, 18,
+            150, 140, 160, 255
+        );
+    }
+}
+
+skibidi drawCombatShortcuts(gang InputState controls) {
+
+    rizz i = 0;
+    rizz x = 0;
+    rizz key = 0;
+
+    goon (i < 6) {
+
+        x = 80 + i * 188;
+
+        key = inputGetKey(controls, i);
+
+        rl_draw_rectangle(
+            x + 7, 599, 65, 12,
+            45, 35, 50, 255
+        );
+
+        drawInputKey(
+            key, controls.layout,
+            x + 13, 599, 12
+        );
+
+        i = i + 1;
+    }
+}
