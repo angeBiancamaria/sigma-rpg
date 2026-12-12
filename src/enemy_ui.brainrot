@@ -5,7 +5,7 @@ skibidi drawEnemyMoveName(rizz move,
     edgy (move == 0) {
 
         rl_draw_text(
-            "GOBLIN PUNCH", x, y, size,
+            "PHYSICAL STRIKE", x, y, size,
             216, 106, 118, 255
         );
     }
@@ -13,7 +13,7 @@ skibidi drawEnemyMoveName(rizz move,
     edgy (move == 1) {
 
         rl_draw_text(
-            "OHIO ENERGY", x, y, size,
+            "AURA STRIKE", x, y, size,
             172, 131, 233, 255
         );
     }
@@ -21,7 +21,7 @@ skibidi drawEnemyMoveName(rizz move,
     edgy (move == 2) {
 
         rl_draw_text(
-            "OHIO CRUNCH", x, y, size,
+            "SPECIAL ATTACK", x, y, size,
             220, 150, 100, 255
         );
     }

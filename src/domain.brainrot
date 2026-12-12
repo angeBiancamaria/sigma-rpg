@@ -1,4 +1,5 @@
 gang DomainState {
+    rizz enemyId;
     rizz charge;
     rizz cooldown;
     rizz critical;
@@ -19,6 +20,8 @@ gang DomainState {
 };
 
 skibidi resetDomain(gang DomainState *power) {
+
+    power[0].enemyId = 0;
 
     power[0].charge = 30;
     power[0].cooldown = 0;
@@ -160,6 +163,23 @@ rizz domainAvailable(gang DomainState power,
 skibidi planEnemyMove(gang DomainState *power) {
 
     rizz roll = 0;
+    rizz physical = 45;
+    rizz auraLimit = 80;
+
+    edgy (power[0].enemyId == 1) {
+        physical = 15;
+        auraLimit = 80;
+    }
+
+    edgy (power[0].enemyId == 2) {
+        physical = 65;
+        auraLimit = 80;
+    }
+
+    edgy (power[0].enemyId == 3) {
+        physical = 25;
+        auraLimit = 50;
+    }
 
     edgy (power[0].enemyCharge >= 100) {
 
@@ -169,13 +189,13 @@ skibidi planEnemyMove(gang DomainState *power) {
 
         roll = gamba(100);
 
-        edgy (roll < 45) {
+        edgy (roll < physical) {
 
             power[0].enemyMove = 0;
 
         } amogus {
 
-            edgy (roll < 80) {
+            edgy (roll < auraLimit) {
 
                 power[0].enemyMove = 1;
 
@@ -428,6 +448,15 @@ rizz resolveDomainTurn(gang Player *player,
     }
 
     edgy (kind == 0) {
+
+        edgy (enemy[0].species == 2 && damage > 0) {
+
+            damage = damage * 75 / 100;
+
+            edgy (damage < 1) {
+                damage = 1;
+            }
+        }
 
         enemy[0].hp =
             enemy[0].hp - damage;

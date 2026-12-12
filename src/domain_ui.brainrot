@@ -394,9 +394,7 @@ skibidi drawClashIntro(rizz atlas,
             classId, 45, 645, 34
         );
 
-        rl_draw_text("OHIO GOBLIN",
-            960, 645, 34,
-            140, 220, 100, 255);
+        drawEnemyName(power.enemyId, 850, 645, 27);
 
         edgy (fx.frame >= 20) {
 
@@ -849,7 +847,7 @@ skibidi drawDomainPanel(gang Player player,
         edgy (power.lastMove < 0) {
 
             rl_draw_text(
-                "The Ohio Goblin challenges your aura!",
+                "A creature challenges your aura!",
                 100, 470, 22,
                 234, 199, 122, 255
             );

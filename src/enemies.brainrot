@@ -1,4 +1,5 @@
 gang Enemy {
+    rizz species;
     rizz hp;
     rizz maxHp;
     rizz aura;
@@ -13,6 +14,8 @@ gang Enemy {
 
 gang Enemy createOhioGoblin() {
     gang Enemy enemy;
+
+    enemy.species = 0;
 
     enemy.hp = 60;
     enemy.maxHp = 60;

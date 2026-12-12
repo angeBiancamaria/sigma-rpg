@@ -146,8 +146,9 @@ skibidi drawBattle(gang Player player,
 
     drawClassName(classId, 80, 110, 30);
 
-    rl_draw_text("OHIO GOBLIN", 750, 110, 30,
-        126, 208, 164, 255);
+    drawEnemyName(
+        enemy.species, 750, 110, 28
+    );
 
     rl_draw_text_int("HP: ", playerHp, 0,
         80, 155, 22, 220, 100, 100, 255);
@@ -290,7 +291,7 @@ skibidi drawBattle(gang Player player,
         }
 
         edgy (lastAction < 0) {
-            rl_draw_text("The Ohio Goblin challenges your aura!",
+            rl_draw_text("A creature challenges your aura!",
                 100, 470, 22, 234, 199, 122, 255);
         }
 
@@ -342,9 +343,11 @@ skibidi drawBattle(gang Player player,
 
     edgy (displayResult == 1) {
 
-        rl_draw_text("VICTORY - +50 XP",
+        rl_draw_text_int(
+            "VICTORY - XP +", enemy.xpReward, 0,
             420, 480, 36,
-            126, 208, 164, 255);
+            126, 208, 164, 255
+        );
 
         rl_draw_text("ENTER : Return to menu",
             450, 585, 24,

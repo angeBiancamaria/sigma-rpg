@@ -2,6 +2,7 @@
 #cooked <sigma_native>
 #cooked "classes.brainrot"
 #cooked "enemies.brainrot"
+#cooked "enemy_catalog.brainrot"
 #cooked "combat.brainrot"
 #cooked "scenes/menu.brainrot"
 #cooked "scenes/character.brainrot"
@@ -36,6 +37,7 @@ skibidi main {
 
     rizz selected = 0;
     rizz classSelected = 0;
+    rizz encounterId = 0;
     rizz settingsSelected = 0;
     rizz scene = 0;
     rizz running = 1;
@@ -416,11 +418,11 @@ skibidi main {
                     &player, classSelected
                 );
 
-                enemy.maxHp = 120;
-                enemy.maxAura = 650;
+                encounterId = randomEnemy();
 
-                enemy.hp = enemy.maxHp;
-                enemy.aura = enemy.maxAura;
+                updateEncounter(
+                    &enemy, encounterId
+                );
 
                 action = 0;
                 turn = 1;
@@ -436,6 +438,9 @@ skibidi main {
                 fx.reply = 0;
 
                 resetDomain(&power);
+
+                power.enemyId = encounterId + 0;
+
                 planEnemyMove(&power);
 
                 audioPlay(sound, 0);
@@ -1118,7 +1123,7 @@ skibidi main {
             } amogus {
 
                 rl_draw_text(
-                    "QUALITY OF RIZZ - v0.7.0",
+                    "OHIO INVASION - v0.8.0-dev",
                     450, 670, 18,
                     130, 120, 140, 255
                 );

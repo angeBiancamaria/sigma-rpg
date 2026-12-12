@@ -1,0 +1,109 @@
+rizz enemyCount() {
+    bussin 4;
+}
+
+rizz randomEnemy() {
+    bussin gamba(100) % enemyCount();
+}
+
+skibidi updateEncounter(gang Enemy *enemy,
+                         rizz id) {
+
+    edgy (id < 0 || id >= enemyCount()) {
+        id = 0;
+    }
+
+    enemy[0].species = id;
+
+    edgy (id == 0) {
+
+        enemy[0].maxHp = 120;
+        enemy[0].maxAura = 650;
+        enemy[0].level = 1;
+        enemy[0].charisma = 6;
+        enemy[0].sigma = 3;
+        enemy[0].brainrot = 8;
+        enemy[0].fanum = 2;
+        enemy[0].xpReward = 50;
+    }
+
+    edgy (id == 1) {
+
+        enemy[0].maxHp = 80;
+        enemy[0].maxAura = 1150;
+        enemy[0].level = 2;
+        enemy[0].charisma = 5;
+        enemy[0].sigma = 2;
+        enemy[0].brainrot = 16;
+        enemy[0].fanum = 3;
+        enemy[0].xpReward = 75;
+    }
+
+    edgy (id == 2) {
+
+        enemy[0].maxHp = 180;
+        enemy[0].maxAura = 500;
+        enemy[0].level = 2;
+        enemy[0].charisma = 12;
+        enemy[0].sigma = 12;
+        enemy[0].brainrot = 4;
+        enemy[0].fanum = 2;
+        enemy[0].xpReward = 85;
+    }
+
+    edgy (id == 3) {
+
+        enemy[0].maxHp = 95;
+        enemy[0].maxAura = 850;
+        enemy[0].level = 3;
+        enemy[0].charisma = 11;
+        enemy[0].sigma = 4;
+        enemy[0].brainrot = 10;
+        enemy[0].fanum = 12;
+        enemy[0].xpReward = 100;
+    }
+
+    enemy[0].hp = enemy[0].maxHp;
+    enemy[0].aura = enemy[0].maxAura;
+}
+
+skibidi drawEnemyName(rizz id,
+                       rizz x, rizz y,
+                       rizz size) {
+
+    edgy (id == 0) {
+
+        rl_draw_text(
+            "OHIO GOBLIN",
+            x, y, size,
+            126, 208, 164, 255
+        );
+    }
+
+    edgy (id == 1) {
+
+        rl_draw_text(
+            "SKIBIDI TOILET",
+            x, y, size,
+            190, 150, 255, 255
+        );
+    }
+
+    edgy (id == 2) {
+
+        rl_draw_text(
+            "ANTI-SIGMA KNIGHT",
+            x, y, size,
+            112, 165, 217, 255
+        );
+    }
+
+    edgy (id == 3) {
+
+        rl_draw_text(
+            "RIZZLER IMPOSTOR",
+            x, y, size,
+            232, 115, 151, 255
+        );
+    }
+}
