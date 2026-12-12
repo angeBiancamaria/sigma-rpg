@@ -226,6 +226,19 @@ rizz enemyBaseDamage(gang Enemy enemy,
     }
 
     edgy (move == 2) {
+
+        edgy (enemy.species == 1) {
+            bussin 190;
+        }
+
+        edgy (enemy.species == 2) {
+            bussin 44;
+        }
+
+        edgy (enemy.species == 3) {
+            bussin 28;
+        }
+
         bussin enemy.charisma * 3;
     }
 
@@ -490,6 +503,12 @@ rizz resolveDomainTurn(gang Player *player,
 
     chance = enemy[0].fanum * 3;
 
+    edgy (enemy[0].species == 3 &&
+          enemyAction == 2) {
+
+        chance = 100;
+    }
+
     edgy (chance > 100) {
         chance = 100;
     }
@@ -505,12 +524,17 @@ rizz resolveDomainTurn(gang Player *player,
     }
 
     edgy (enemyAction == 0 ||
-          enemyAction == 2) {
+          (enemyAction == 2 &&
+           enemy[0].species != 1)) {
 
         power[0].reply = 1;
 
-        retaliation = retaliation
-            - player[0].sigma / 2;
+        edgy (enemy[0].species != 2 ||
+              enemyAction != 2) {
+
+            retaliation = retaliation
+                - player[0].sigma / 2;
+        }
 
         edgy (retaliation < 1) {
             retaliation = 1;

@@ -1,9 +1,9 @@
-skibidi drawEnemyMoveName(rizz move,
+skibidi drawEnemyMoveName(rizz species,
+                          rizz move,
                           rizz x, rizz y,
                           rizz size) {
 
     edgy (move == 0) {
-
         rl_draw_text(
             "PHYSICAL STRIKE", x, y, size,
             216, 106, 118, 255
@@ -11,7 +11,6 @@ skibidi drawEnemyMoveName(rizz move,
     }
 
     edgy (move == 1) {
-
         rl_draw_text(
             "AURA STRIKE", x, y, size,
             172, 131, 233, 255
@@ -20,18 +19,64 @@ skibidi drawEnemyMoveName(rizz move,
 
     edgy (move == 2) {
 
-        rl_draw_text(
-            "SPECIAL ATTACK", x, y, size,
-            220, 150, 100, 255
-        );
+        edgy (species == 0) {
+            rl_draw_text(
+                "OHIO CRUNCH", x, y, size,
+                126, 208, 164, 255
+            );
+        }
+
+        edgy (species == 1) {
+            rl_draw_text(
+                "CURSED FLUSH", x, y, size,
+                190, 150, 255, 255
+            );
+        }
+
+        edgy (species == 2) {
+            rl_draw_text(
+                "SHIELD BASH", x, y, size,
+                112, 165, 217, 255
+            );
+        }
+
+        edgy (species == 3) {
+            rl_draw_text(
+                "FAKE RIZZ", x, y, size,
+                232, 115, 151, 255
+            );
+        }
     }
 
     edgy (move == 3) {
 
-        rl_draw_text(
-            "OHIO EXPANSION", x, y, size,
-            150, 240, 100, 255
-        );
+        edgy (species == 0) {
+            rl_draw_text(
+                "OHIO EXPANSION", x, y, size,
+                150, 240, 100, 255
+            );
+        }
+
+        edgy (species == 1) {
+            rl_draw_text(
+                "INFINITE FLUSH", x, y, size,
+                190, 150, 255, 255
+            );
+        }
+
+        edgy (species == 2) {
+            rl_draw_text(
+                "ABSOLUTE ZERO RIZZ", x, y, size,
+                112, 165, 217, 255
+            );
+        }
+
+        edgy (species == 3) {
+            rl_draw_text(
+                "UNLIMITED FAKE RIZZ", x, y, size,
+                232, 115, 151, 255
+            );
+        }
     }
 }
 
@@ -87,8 +132,7 @@ skibidi drawEnemyIntent(gang DomainState power,
             180, 170, 190, 255
         );
 
-        drawEnemyMoveName(
-            power.enemyMove,
+        drawEnemyMoveName(power.enemyId, power.enemyMove,
             960, 510, 18
         );
 
@@ -126,8 +170,7 @@ skibidi drawEnemyIntent(gang DomainState power,
                 33, 27, 37, 255
             );
 
-            drawEnemyMoveName(
-                power.enemyLastMove,
+            drawEnemyMoveName(power.enemyId, power.enemyLastMove,
                 900, 510, 20
             );
         }
@@ -152,11 +195,10 @@ skibidi drawEnemyAttackFx(gang DomainState power,
             22, 42, 22, 255
         );
 
-        rl_draw_text(
-            "OHIO EXPANSION!",
-            490, 288, 30,
-            160, 255, 110, 255
-        );
+        drawEnemyMoveName(
+        power.enemyId, 3,
+        465, 288, 24
+    );
 
         edgy (fx.frame <= 29) {
 

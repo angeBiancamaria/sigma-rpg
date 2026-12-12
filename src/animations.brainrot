@@ -61,6 +61,24 @@ skibidi drawFxParticles(rizz x, rizz y,
         blue = 120;
     }
 
+    edgy (classId == 6) {
+        red = 180;
+        green = 90;
+        blue = 255;
+    }
+
+    edgy (classId == 7) {
+        red = 80;
+        green = 190;
+        blue = 255;
+    }
+
+    edgy (classId == 8) {
+        red = 255;
+        green = 65;
+        blue = 125;
+    }
+
     edgy (maximum > 0) {
         count = 16 * aura / maximum;
     }
@@ -100,12 +118,32 @@ skibidi drawFxFighter(rizz atlas, rizz classId,
 
         visibleAura = aura * opacity / 255;
 
+        edgy (classId < 5) {
+
+            drawClassAura(
+                classId, x, y,
+                visibleAura, maximum
+            );
+        }
+
         edgy (classId == 5) {
             drawAura(x, y, visibleAura, maximum,
                 110, 220, 80);
-        } amogus {
-            drawClassAura(classId, x, y,
-                visibleAura, maximum);
+        }
+
+        edgy (classId == 6) {
+            drawAura(x, y, visibleAura, maximum,
+                180, 90, 255);
+        }
+
+        edgy (classId == 7) {
+            drawAura(x, y, visibleAura, maximum,
+                80, 190, 255);
+        }
+
+        edgy (classId == 8) {
+            drawAura(x, y, visibleAura, maximum,
+                255, 65, 125);
         }
 
         drawFxParticles(x, y, aura, maximum,

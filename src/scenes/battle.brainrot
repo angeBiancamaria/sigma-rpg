@@ -253,7 +253,7 @@ skibidi drawBattle(gang Player player,
         playerAura, player.maxAura,
         playerOpacity, playerFlash, fx.clock);
 
-    drawFxFighter(atlas, 5,
+    drawFxFighter(atlas, 5 + enemy.species,
         enemyX, enemyY,
         enemyAura, enemy.maxAura,
         enemyOpacity, enemyFlash, fx.clock);
@@ -349,7 +349,7 @@ skibidi drawBattle(gang Player player,
             126, 208, 164, 255
         );
 
-        rl_draw_text("ENTER : Return to menu",
+        rl_draw_text("HP & AURA WILL BE RESTORED",
             450, 585, 24,
             200, 190, 210, 255);
     }
@@ -360,7 +360,7 @@ skibidi drawBattle(gang Player player,
             340, 480, 36,
             220, 80, 90, 255);
 
-        rl_draw_text("ENTER : Return to menu",
+        rl_draw_text("YOUR REVENGE AWAITS",
             450, 585, 24,
             200, 190, 210, 255);
     }

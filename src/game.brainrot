@@ -856,23 +856,66 @@ skibidi main {
 
                 } amogus {
 
-                    edgy ((rl_is_key_pressed(inputConfirm()) == W || mouseConfirm == 1)) {
+                    edgy (
+                        (rl_is_key_pressed(inputConfirm()) == W ||
+                         mouseConfirm == 1) &&
+                        mouseBack == 0 &&
+                        rl_is_key_pressed(inputBack()) == L
+                    ) {
 
-                        updateClassPlayer(
-                            &player, classSelected
+                        edgy (result == 1) {
+
+                            encounterId =
+                                (encounterId + 1) % enemyCount();
+                        }
+
+                        player.hp = player.maxHp + 0;
+                        player.aura = player.maxAura + 0;
+
+                        updateEncounter(
+                            &enemy, encounterId
                         );
+
+                        action = 0;
+                        turn = 1;
+                        result = 0;
+                        lastAction = -1;
+                        accepted = 0;
+
+                        animationLimit = 48;
+                        previousFrame = 0;
+
+                        fx.frame = 0;
+                        fx.dealt = 0;
+                        fx.received = 0;
+                        fx.gain = 0;
+                        fx.reply = 0;
+
+                        fx.oldPlayerHp = player.hp + 0;
+                        fx.oldPlayerAura = player.aura + 0;
+                        fx.oldEnemyHp = enemy.hp + 0;
+                        fx.oldEnemyAura = enemy.aura + 0;
 
                         resetDomain(&power);
 
-                        audioPlay(sound, 0);
+                        power.enemyId = encounterId + 0;
 
-                        scene = 0;
+                        planEnemyMove(&power);
+
+                        audioPlay(sound, 0);
                     }
                 }
 
                 edgy (scene == 4 &&
                       fx.frame == 0 &&
-                      (rl_is_key_pressed(inputBack()) == W || mouseBack == 1)) {
+                      (rl_is_key_pressed(inputBack()) == W ||
+                       mouseBack == 1)) {
+
+                    edgy (result != 0) {
+                        scene = 0;
+                    } amogus {
+                        scene = 1;
+                    }
 
                     updateClassPlayer(
                         &player, classSelected
@@ -880,9 +923,9 @@ skibidi main {
 
                     resetDomain(&power);
 
-                    audioPlay(sound, 0);
+                    result = 0;
 
-                    scene = 1;
+                    audioPlay(sound, 0);
                 }
             }
         }

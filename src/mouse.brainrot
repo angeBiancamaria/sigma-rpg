@@ -95,7 +95,8 @@ skibidi drawMouseBack(rizz mx, rizz my) {
     );
 }
 
-skibidi drawMouseResult(rizz mx, rizz my) {
+skibidi drawMouseResult(rizz result,
+                          rizz mx, rizz my) {
 
     edgy (mouseInside(
         mx, my, 450, 660, 380, 42
@@ -112,9 +113,44 @@ skibidi drawMouseResult(rizz mx, rizz my) {
         60, 35, 55, 255
     );
 
+    edgy (result == 1) {
+
+        rl_draw_text(
+            "NEXT BATTLE / ENTER",
+            510, 672, 20,
+            126, 208, 164, 255
+        );
+
+    } amogus {
+
+        rl_draw_text(
+            "RETRY / ENTER",
+            550, 672, 20,
+            234, 199, 122, 255
+        );
+    }
+}
+
+skibidi drawMouseMenu(rizz mx, rizz my) {
+
+    edgy (mouseInside(
+        mx, my, 1020, 660, 225, 42
+    ) == 1) {
+
+        rl_draw_rectangle(
+            1020, 660, 225, 42,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        1022, 662, 221, 38,
+        45, 30, 50, 255
+    );
+
     rl_draw_text(
-        "RETURN TO MENU",
-        550, 672, 20,
+        "MENU / BACKSPACE",
+        1035, 673, 18,
         234, 199, 122, 255
     );
 }
@@ -126,16 +162,21 @@ skibidi drawMouseFooter(rizz scene,
 
     edgy (scene != 0) {
 
-        edgy (scene != 4 || frame == 0) {
-
+        edgy (scene != 4) {
             drawMouseBack(mx, my);
         }
-    }
 
-    edgy (scene == 4 &&
-          result != 0 &&
-          frame == 0) {
+        edgy (scene == 4 && frame == 0) {
 
-        drawMouseResult(mx, my);
+            edgy (result == 0) {
+
+                drawMouseBack(mx, my);
+
+            } amogus {
+
+                drawMouseResult(result, mx, my);
+                drawMouseMenu(mx, my);
+            }
+        }
     }
 }

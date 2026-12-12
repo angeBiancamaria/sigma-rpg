@@ -311,12 +311,11 @@ skibidi drawClashIntro(rizz atlas,
             );
 
             rl_draw_texture_rec(
-                clashAtlas,
-                2880.0,
+                clashAtlas, (5 + power.enemyId) * 576.0,
                 0.0, 576.0, 576.0,
                 (684 + slide - shake) * 1.0,
                 75.0,
-                225, 255, 225, 255
+                255, 255, 255, 255
             );
 
         } amogus {
@@ -327,8 +326,7 @@ skibidi drawClashIntro(rizz atlas,
                 280.0
             );
 
-            drawCharacterSprite(
-                atlas, 5,
+            drawCharacterSprite(atlas, 5 + power.enemyId,
                 (895 + slide - shake) * 1.0,
                 280.0
             );
