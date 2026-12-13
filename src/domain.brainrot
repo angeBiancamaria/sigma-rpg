@@ -185,7 +185,7 @@ skibidi planEnemyMove(gang DomainState *power) {
         auraLimit = 50;
     }
 
-    
+
     edgy (power[0].enemyId == 4) {
         physical = 20;
         auraLimit = 45;
@@ -505,7 +505,7 @@ rizz resolveDomainTurn(gang Player *player,
         bussin 1;
     }
 
-    
+
     edgy (enemy[0].species == 6 &&
           enemyAction == 2 &&
           damage > 0) {
@@ -629,7 +629,7 @@ rizz resolveDomainTurn(gang Player *player,
             retaliation = retaliation / 2;
         }
 
-        
+
         edgy (enemy[0].species == 4 &&
               enemyAction == 2) {
 
@@ -659,7 +659,7 @@ rizz resolveDomainTurn(gang Player *player,
     player[0].aura = player[0].aura - retaliation;
     }
 
-    
+
     edgy (enemy[0].species == 5 &&
           enemyAction == 2) {
 

@@ -79,7 +79,7 @@ skibidi drawFxParticles(rizz x, rizz y,
         blue = 125;
     }
 
-    
+
     edgy (classId == 9) {
         red = 230;
         green = 185;
@@ -171,7 +171,7 @@ skibidi drawFxFighter(rizz atlas, rizz classId,
                 255, 65, 125);
         }
 
-        
+
         edgy (classId == 9) {
 
             drawAura(

@@ -63,7 +63,7 @@ skibidi updateEncounter(gang Enemy *enemy,
         enemy[0].xpReward = 100;
     }
 
-    
+
     edgy (id == 4) {
         enemy[0].maxHp = 110;
         enemy[0].maxAura = 950;
