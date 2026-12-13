@@ -1,0 +1,477 @@
+skibidi drawClarityButton(gang Player player,
+                          gang DomainState power,
+                          gang InputState controls,
+                          rizz classId,
+                          rizz id,
+                          rizz selected) {
+
+    rizz x = 80 + id * 188;
+
+    rizz kind = domainKind(classId, id);
+
+    rizz damage = domainBaseDamage(
+        classId, id,
+        player.charisma, player.brainrot
+    );
+
+    rizz heal = domainHeal(classId, id);
+    rizz guard = domainGuard(classId, id);
+    rizz available = domainAvailable(power, id);
+
+    rizz key = inputGetKey(controls, id);
+
+    edgy (id == selected) {
+
+        rl_draw_rectangle(
+            x - 2, 564, 182, 50,
+            234, 199, 122, 255
+        );
+    }
+
+    rl_draw_rectangle(
+        x, 566, 178, 46,
+        33, 27, 37, 255
+    );
+
+    edgy (id == selected && available == 1) {
+
+        rl_draw_rectangle(
+            x, 566, 178, 46,
+            84, 33, 43, 255
+        );
+    }
+
+    edgy (id == 5 && available == 1) {
+
+        rl_draw_rectangle(
+            x, 566, 178, 46,
+            90, 65, 30, 255
+        );
+    }
+
+    drawDomainMoveName(
+        classId, id,
+        x + 7, 572, 14
+    );
+
+    edgy (available == 0) {
+
+        edgy (id == 4) {
+
+            rl_draw_text_int(
+                "Cooldown: ",
+                power.cooldown, 0,
+                x + 8, 592, 14,
+                170, 160, 180, 255
+            );
+        }
+
+        edgy (id == 5) {
+
+            rl_draw_text_int(
+                "Charge: ",
+                power.charge, 0,
+                x + 8, 592, 14,
+                170, 160, 180, 255
+            );
+        }
+
+    } amogus {
+
+        edgy (kind == 0) {
+
+            rl_draw_text_int(
+                "HP DMG: ",
+                damage, 0,
+                x + 8, 592, 14,
+                255, 130, 130, 255
+            );
+        }
+
+        edgy (kind == 1) {
+
+            rl_draw_text_int(
+                "AURA DMG: ",
+                damage, 0,
+                x + 8, 592, 14,
+                195, 150, 255, 255
+            );
+        }
+
+        edgy (kind == 2) {
+
+            rl_draw_text(
+                "GUARD -50%",
+                x + 8, 592, 14,
+                112, 190, 235, 255
+            );
+        }
+
+        edgy (kind == 3) {
+
+            rl_draw_text_int(
+                "AURA +",
+                heal, 0,
+                x + 8, 592, 14,
+                126, 208, 164, 255
+            );
+        }
+    }
+
+    rl_draw_rectangle(
+        x + 133, 588, 40, 20,
+        50, 40, 60, 255
+    );
+
+    drawInputKey(
+        key, controls.layout,
+        x + 137, 592, 12
+    );
+}
+
+
+rizz clarityEnemyKind(rizz species, rizz move) {
+
+    edgy (move == 0) {
+        bussin 0;
+    }
+
+    edgy (move == 2) {
+
+        edgy (species == 0 ||
+              species == 2 ||
+              species == 3 ||
+              species == 6) {
+
+            bussin 0;
+        }
+    }
+
+    bussin 1;
+}
+
+
+skibidi drawClarityIntent(gang Enemy enemy,
+                          gang DomainState power) {
+
+    rizz move = power.enemyMove + 0;
+    rizz species = enemy.species + 0;
+
+    rizz damage = enemyBaseDamage(enemy, move);
+
+    rizz kind = clarityEnemyKind(species, move);
+
+    rl_draw_text(
+        "NEXT ENEMY MOVE",
+        665, 468, 16,
+        190, 180, 205, 255
+    );
+
+    drawEnemyMoveName(
+        species, move,
+        665, 489, 19
+    );
+
+    edgy (kind == 0) {
+
+        rl_draw_text_int(
+            "Base HP DMG: ",
+            damage, 0,
+            665, 511, 16,
+            255, 130, 130, 255
+        );
+
+    } amogus {
+
+        rl_draw_text_int(
+            "Base AURA DMG: ",
+            damage, 0,
+            665, 511, 16,
+            195, 150, 255, 255
+        );
+    }
+
+    edgy (move == 2) {
+
+        edgy (species == 0) {
+
+            rl_draw_text(
+                "Heavy physical attack",
+                665, 531, 15,
+                190, 180, 205, 255
+            );
+        }
+
+        edgy (species == 1) {
+
+            rl_draw_text(
+                "Targets your Aura instead of HP",
+                665, 531, 15,
+                190, 150, 255, 255
+            );
+        }
+
+        edgy (species == 2) {
+
+            rl_draw_text(
+                "Ignores your Sigma defense",
+                665, 531, 15,
+                112, 190, 235, 255
+            );
+        }
+
+        edgy (species == 3) {
+
+            rl_draw_text(
+                "Guaranteed critical hit",
+                665, 531, 15,
+                255, 130, 130, 255
+            );
+        }
+
+        edgy (species == 4) {
+
+            rl_draw_text(
+                "Recovers half the Aura stolen",
+                665, 531, 15,
+                230, 185, 90, 255
+            );
+        }
+
+        edgy (species == 5) {
+
+            rl_draw_text(
+                "Regenerates up to 30 HP",
+                665, 531, 15,
+                126, 208, 164, 255
+            );
+        }
+
+        edgy (species == 6) {
+
+            rl_draw_text(
+                "GUARD: reduces your damage by 40%",
+                665, 531, 15,
+                112, 190, 235, 255
+            );
+        }
+
+        edgy (species == 7) {
+
+            rl_draw_text(
+                "Removes up to 35 ultimate charge",
+                665, 531, 15,
+                185, 120, 255, 255
+            );
+        }
+    }
+
+    edgy (move == 3) {
+
+        edgy (power.charge == 100) {
+
+            rl_draw_text(
+                "DOMAIN CLASH AVAILABLE!",
+                665, 531, 16,
+                255, 215, 100, 255
+            );
+
+        } amogus {
+
+            rl_draw_text(
+                "WARNING: Enemy ultimate!",
+                665, 531, 16,
+                255, 100, 100, 255
+            );
+        }
+    }
+}
+
+
+skibidi drawClarityLastTurn(gang Player player,
+                            gang Enemy enemy,
+                            gang DomainState power,
+                            gang BattleFx fx,
+                            rizz classId) {
+
+    rizz playerHpChange = player.hp - fx.oldPlayerHp;
+    rizz playerAuraChange = player.aura - fx.oldPlayerAura;
+
+    rizz enemyHpChange = enemy.hp - fx.oldEnemyHp;
+    rizz enemyAuraChange = enemy.aura - fx.oldEnemyAura;
+
+    edgy (power.lastMove < 0) {
+
+        rl_draw_text(
+            "BATTLE START",
+            95, 470, 22,
+            234, 199, 122, 255
+        );
+
+        rl_draw_text(
+            "Choose a move and watch the enemy intent.",
+            95, 500, 18,
+            190, 180, 205, 255
+        );
+
+    } amogus {
+
+        rl_draw_text(
+            "LAST MOVE:",
+            95, 468, 16,
+            190, 180, 205, 255
+        );
+
+        drawDomainMoveName(
+            classId, power.lastMove,
+            220, 468, 18
+        );
+
+        rl_draw_text_int(
+            "Enemy HP: ",
+            enemyHpChange, 0,
+            95, 491, 17,
+            255, 130, 130, 255
+        );
+
+        rl_draw_text_int(
+            "Aura: ",
+            enemyAuraChange, 0,
+            365, 491, 17,
+            195, 150, 255, 255
+        );
+
+        rl_draw_text_int(
+            "Your HP: ",
+            playerHpChange, 0,
+            95, 512, 17,
+            255, 130, 130, 255
+        );
+
+        rl_draw_text_int(
+            "Aura: ",
+            playerAuraChange, 0,
+            365, 512, 17,
+            195, 150, 255, 255
+        );
+
+        edgy (power.enemyEffect == 0 &&
+              power.enemyLastMove >= 0) {
+
+            rl_draw_text(
+                "REPLY:",
+                95, 533, 14,
+                190, 180, 205, 255
+            );
+
+            drawEnemyMoveName(
+                enemy.species,
+                power.enemyLastMove,
+                175, 533, 14
+            );
+        }
+
+        edgy (power.enemyEffect == 1) {
+
+            rl_draw_text_int(
+                "FANUM TAX - Enemy Aura recovered: ",
+                power.enemyEffectValue, 0,
+                95, 533, 15,
+                230, 185, 90, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 2) {
+
+            rl_draw_text_int(
+                "ENEMY REGEN - HP recovered: ",
+                power.enemyEffectValue, 0,
+                95, 533, 15,
+                126, 208, 164, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 3) {
+
+            rl_draw_text(
+                "PERFECT GUARD - Damage reduced by 40%",
+                95, 533, 15,
+                112, 190, 235, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 4) {
+
+            rl_draw_text(
+                "PHANTOM DODGED YOUR ATTACK!",
+                95, 533, 15,
+                185, 120, 255, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 5) {
+
+            rl_draw_text_int(
+                "CURSED - Ultimate charge lost: ",
+                power.enemyEffectValue, 0,
+                95, 533, 15,
+                185, 120, 255, 255
+            );
+        }
+    }
+}
+
+
+skibidi drawClarityPanel(gang Player player,
+                         gang Enemy enemy,
+                         gang DomainState power,
+                         gang BattleFx fx,
+                         gang InputState controls,
+                         rizz classId,
+                         rizz selected) {
+
+    rizz i = 0;
+
+    rl_draw_rectangle(
+        76, 458, 1128, 96,
+        16, 14, 22, 255
+    );
+
+    rl_draw_rectangle(
+        80, 460, 550, 90,
+        33, 27, 37, 255
+    );
+
+    rl_draw_rectangle(
+        640, 460, 560, 90,
+        42, 28, 38, 255
+    );
+
+    drawClarityLastTurn(
+        player, enemy,
+        power, fx, classId
+    );
+
+    drawClarityIntent(enemy, power);
+
+    rl_draw_rectangle(
+        76, 558, 1128, 60,
+        16, 14, 22, 255
+    );
+
+    goon (i < 6) {
+
+        drawClarityButton(
+            player, power, controls,
+            classId, i, selected
+        );
+
+        i = i + 1;
+    }
+
+    rl_draw_text(
+        "0 HP OR 0 AURA = DEFEAT",
+        475, 89, 16,
+        180, 170, 190, 255
+    );
+}

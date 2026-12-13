@@ -14,6 +14,7 @@
 #cooked "audio.brainrot"
 #cooked "input.brainrot"
 #cooked "mouse.brainrot"
+#cooked "battle_clarity.brainrot"
 
 skibidi main {
 
@@ -1119,7 +1120,15 @@ skibidi main {
 
             edgy (result == 0 && fx.frame == 0) {
 
-                drawCombatShortcuts(controls);
+                drawClarityPanel(
+                    player,
+                    enemy,
+                    power,
+                    fx,
+                    controls,
+                    classSelected,
+                    action
+                );
             }
         }
 
