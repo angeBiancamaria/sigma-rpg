@@ -1,4 +1,6 @@
 gang DomainState {
+    rizz enemyEffect;
+    rizz enemyEffectValue;
     rizz enemyId;
     rizz charge;
     rizz cooldown;
@@ -22,6 +24,8 @@ gang DomainState {
 skibidi resetDomain(gang DomainState *power) {
 
     power[0].enemyId = 0;
+    power[0].enemyEffect = 0;
+    power[0].enemyEffectValue = 0;
 
     power[0].charge = 30;
     power[0].cooldown = 0;
@@ -181,6 +185,27 @@ skibidi planEnemyMove(gang DomainState *power) {
         auraLimit = 50;
     }
 
+    
+    edgy (power[0].enemyId == 4) {
+        physical = 20;
+        auraLimit = 45;
+    }
+
+    edgy (power[0].enemyId == 5) {
+        physical = 20;
+        auraLimit = 45;
+    }
+
+    edgy (power[0].enemyId == 6) {
+        physical = 55;
+        auraLimit = 65;
+    }
+
+    edgy (power[0].enemyId == 7) {
+        physical = 15;
+        auraLimit = 50;
+    }
+
     edgy (power[0].enemyCharge >= 100) {
 
         power[0].enemyMove = 3;
@@ -226,6 +251,23 @@ rizz enemyBaseDamage(gang Enemy enemy,
     }
 
     edgy (move == 2) {
+
+        edgy (enemy.species == 4) {
+            bussin 180;
+        }
+
+        edgy (enemy.species == 5) {
+            bussin 75;
+        }
+
+        edgy (enemy.species == 6) {
+            bussin 36;
+        }
+
+        edgy (enemy.species == 7) {
+            bussin 140;
+        }
+
 
         edgy (enemy.species == 1) {
             bussin 190;
@@ -298,6 +340,7 @@ rizz resolveDomainTurn(gang Player *player,
     rizz roll = 0;
     rizz enemyAction = 0;
     rizz clashDamage = 0;
+    rizz effectAmount = 0;
 
     edgy (action == 4 && power[0].cooldown > 0) {
         bussin 0;
@@ -312,6 +355,8 @@ rizz resolveDomainTurn(gang Player *player,
     power[0].gain = 0;
     power[0].reply = 0;
     power[0].lastMove = action;
+    power[0].enemyEffect = 0;
+    power[0].enemyEffectValue = 0;
 
     power[0].enemyCritical = 0;
     power[0].enemyLastMove = -1;
@@ -460,9 +505,35 @@ rizz resolveDomainTurn(gang Player *player,
         bussin 1;
     }
 
-    edgy (kind == 0) {
+    
+    edgy (enemy[0].species == 6 &&
+          enemyAction == 2 &&
+          damage > 0) {
 
-        edgy (enemy[0].species == 2 && damage > 0) {
+        damage = damage * 60 / 100;
+
+        edgy (damage < 1) {
+            damage = 1;
+        }
+
+        power[0].enemyEffect = 3;
+        power[0].enemyEffectValue = 40;
+    }
+
+    edgy (enemy[0].species == 7 &&
+          action < 5 &&
+          damage > 0) {
+
+        roll = gamba(100);
+
+        edgy (roll < 20) {
+            damage = 0;
+            power[0].critical = 0;
+            power[0].enemyEffect = 4;
+        }
+    }
+
+    edgy (kind == 0) { edgy (enemy[0].species == 2 && damage > 0) {
 
             damage = damage * 75 / 100;
 
@@ -525,7 +596,10 @@ rizz resolveDomainTurn(gang Player *player,
 
     edgy (enemyAction == 0 ||
           (enemyAction == 2 &&
-           enemy[0].species != 1)) {
+           enemy[0].species != 1 &&
+           enemy[0].species != 4 &&
+           enemy[0].species != 5 &&
+           enemy[0].species != 7)) {
 
         power[0].reply = 1;
 
@@ -555,8 +629,73 @@ rizz resolveDomainTurn(gang Player *player,
             retaliation = retaliation / 2;
         }
 
-        player[0].aura =
-            player[0].aura - retaliation;
+        
+        edgy (enemy[0].species == 4 &&
+              enemyAction == 2) {
+
+            effectAmount = retaliation + 0;
+
+            edgy (effectAmount > player[0].aura) {
+                effectAmount = player[0].aura + 0;
+            }
+
+            effectAmount = effectAmount / 2;
+
+            edgy (enemy[0].aura + effectAmount >
+                  enemy[0].maxAura) {
+
+                effectAmount =
+                    enemy[0].maxAura - enemy[0].aura;
+            }
+
+            enemy[0].aura =
+                enemy[0].aura + effectAmount;
+
+            power[0].enemyEffect = 1;
+            power[0].enemyEffectValue =
+                effectAmount + 0;
+        }
+
+    player[0].aura = player[0].aura - retaliation;
+    }
+
+    
+    edgy (enemy[0].species == 5 &&
+          enemyAction == 2) {
+
+        effectAmount = 30;
+
+        edgy (enemy[0].hp + effectAmount >
+              enemy[0].maxHp) {
+
+            effectAmount =
+                enemy[0].maxHp - enemy[0].hp;
+        }
+
+        enemy[0].hp =
+            enemy[0].hp + effectAmount;
+
+        power[0].enemyEffect = 2;
+        power[0].enemyEffectValue =
+            effectAmount + 0;
+    }
+
+    edgy (enemy[0].species == 7 &&
+          enemyAction == 2) {
+
+        effectAmount = 35;
+
+        edgy (effectAmount > power[0].charge) {
+
+            effectAmount = power[0].charge + 0;
+        }
+
+        power[0].charge =
+            power[0].charge - effectAmount;
+
+        power[0].enemyEffect = 5;
+        power[0].enemyEffectValue =
+            effectAmount + 0;
     }
 
     edgy (player[0].hp < 0) {

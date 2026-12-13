@@ -1,5 +1,5 @@
 rizz enemyCount() {
-    bussin 4;
+    bussin 8;
 }
 
 rizz randomEnemy() {
@@ -63,6 +63,51 @@ skibidi updateEncounter(gang Enemy *enemy,
         enemy[0].xpReward = 100;
     }
 
+    
+    edgy (id == 4) {
+        enemy[0].maxHp = 110;
+        enemy[0].maxAura = 950;
+        enemy[0].level = 3;
+        enemy[0].charisma = 10;
+        enemy[0].sigma = 5;
+        enemy[0].brainrot = 12;
+        enemy[0].fanum = 5;
+        enemy[0].xpReward = 110;
+    }
+
+    edgy (id == 5) {
+        enemy[0].maxHp = 145;
+        enemy[0].maxAura = 800;
+        enemy[0].level = 3;
+        enemy[0].charisma = 6;
+        enemy[0].sigma = 4;
+        enemy[0].brainrot = 12;
+        enemy[0].fanum = 3;
+        enemy[0].xpReward = 115;
+    }
+
+    edgy (id == 6) {
+        enemy[0].maxHp = 220;
+        enemy[0].maxAura = 750;
+        enemy[0].level = 4;
+        enemy[0].charisma = 14;
+        enemy[0].sigma = 18;
+        enemy[0].brainrot = 5;
+        enemy[0].fanum = 2;
+        enemy[0].xpReward = 130;
+    }
+
+    edgy (id == 7) {
+        enemy[0].maxHp = 90;
+        enemy[0].maxAura = 1300;
+        enemy[0].level = 4;
+        enemy[0].charisma = 7;
+        enemy[0].sigma = 3;
+        enemy[0].brainrot = 18;
+        enemy[0].fanum = 8;
+        enemy[0].xpReward = 150;
+    }
+
     enemy[0].hp = enemy[0].maxHp;
     enemy[0].aura = enemy[0].maxAura;
 }
@@ -106,4 +151,22 @@ skibidi drawEnemyName(rizz id,
             232, 115, 151, 255
         );
     }
+
+
+    edgy (id == 4) {
+        rl_draw_text("FANUM TAX COLLECTOR", x, y, size, 230, 185, 90, 255);
+    }
+
+    edgy (id == 5) {
+        rl_draw_text("BRAINROT SLIME", x, y, size, 120, 230, 100, 255);
+    }
+
+    edgy (id == 6) {
+        rl_draw_text("MEWING GOLEM", x, y, size, 110, 210, 230, 255);
+    }
+
+    edgy (id == 7) {
+        rl_draw_text("PHANTOM OF OHIO", x, y, size, 185, 120, 255, 255);
+    }
+
 }

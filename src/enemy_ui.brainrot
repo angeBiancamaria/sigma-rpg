@@ -19,6 +19,23 @@ skibidi drawEnemyMoveName(rizz species,
 
     edgy (move == 2) {
 
+        edgy (species == 4) {
+            rl_draw_text("FANUM TAX", x, y, size, 230, 185, 90, 255);
+        }
+
+        edgy (species == 5) {
+            rl_draw_text("BRAINROT REGEN", x, y, size, 120, 230, 100, 255);
+        }
+
+        edgy (species == 6) {
+            rl_draw_text("PERFECT MEWING", x, y, size, 110, 210, 230, 255);
+        }
+
+        edgy (species == 7) {
+            rl_draw_text("NEGATIVE AURA CURSE", x, y, size, 185, 120, 255, 255);
+        }
+
+
         edgy (species == 0) {
             rl_draw_text(
                 "OHIO CRUNCH", x, y, size,
@@ -49,6 +66,23 @@ skibidi drawEnemyMoveName(rizz species,
     }
 
     edgy (move == 3) {
+
+        edgy (species == 4) {
+            rl_draw_text("ABSOLUTE TAXATION", x, y, size, 230, 185, 90, 255);
+        }
+
+        edgy (species == 5) {
+            rl_draw_text("SLIME APOCALYPSE", x, y, size, 120, 230, 100, 255);
+        }
+
+        edgy (species == 6) {
+            rl_draw_text("ABSOLUTE JAWLINE", x, y, size, 110, 210, 230, 255);
+        }
+
+        edgy (species == 7) {
+            rl_draw_text("ETERNAL OHIO", x, y, size, 185, 120, 255, 255);
+        }
+
 
         edgy (species == 0) {
             rl_draw_text(
@@ -302,4 +336,64 @@ skibidi drawEnemyAwakening(
     drawClashPowerValues(
         power, fx
     );
+
+
+    edgy (fx.frame >= 12 &&
+          fx.frame <= 48 &&
+          power.clash == 0) {
+
+        edgy (power.enemyEffect == 3) {
+
+            rl_draw_text(
+                "PERFECT GUARD -40%",
+                820, 420, 20,
+                110, 210, 230, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 4) {
+
+            rl_draw_text(
+                "DODGED!",
+                895, 420, 24,
+                185, 120, 255, 255
+            );
+        }
+    }
+
+    edgy (fx.frame >= 30 &&
+          fx.frame <= 48 &&
+          power.clash == 0) {
+
+        edgy (power.enemyEffect == 1) {
+
+            rl_draw_text_int(
+                "AURA STOLEN +",
+                power.enemyEffectValue, 0,
+                810, 395, 20,
+                230, 185, 90, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 2) {
+
+            rl_draw_text_int(
+                "REGEN HP +",
+                power.enemyEffectValue, 0,
+                840, 395, 20,
+                120, 230, 100, 255
+            );
+        }
+
+        edgy (power.enemyEffect == 5) {
+
+            rl_draw_text_int(
+                "ULT CHARGE -",
+                power.enemyEffectValue, 0,
+                180, 395, 20,
+                185, 120, 255, 255
+            );
+        }
+    }
+
 }
